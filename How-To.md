@@ -77,7 +77,18 @@ The most common way to delete  a document is described in the following.
 
 # How to annotate documents
 
-## Opening the annotator
+1. Find the documents you want to annotate. Open your project. You are redirected to the search screen. Here, you can search & filter for relevant documents. On every document, you can click the 'pencil' icon in the bottom left corner, to open the annotator with that document. Alternatively, whenever you encounter a document in the D-WISE Tool Suite, try to right-click it and choose the 'Annotate document' option in the context menu. However, the recommended way is to apply a tag to all relevant documents that you want to annotate.
+2. Open the annotator. You are either already redirected to the Annotator by clicking on the 'pencil icon' or the 'Annotate document' option, or you can click on 'Annotation' in the bottom navigation bar.
+3. Understand the annotation view. The Document Explorer is on the left side. In the middle of the screen, the actual document is displayed in annotation mode. The Code Explorer is on the right side.
+4. Open a document. If you clicked on the 'pencil icon' or the 'Annotate document' option, the corresponding document is already opened. Otherwise, use the toolbar of the document explorer to select your previously applied tag and find & click on a document you want to annotate in the list of all documents.
+5. Select visible annotations. In the document annotation view, below the 'Metadata' box, find the Annotations drop down menu. Here, you can select which users' annotations you want to see. Make sure that your own user is selected, otherwise your annotations created in the following will be invisible!
+6. Create an annotation. Depending on your document's modality (image or text), drag a bounding box or select text. A context menu allows you to search, create on-the-fly and finally select a code you want to apply to that text or image segment.
+7. Modify a annotation. Right click on a bounding box (image) or span (text) annotation. A context menu allows you to delete (trash bin icon) or edit (pencil icon) the annotation.
+8. Use the Code Explorer. When creating annotations, you might have already noticed that all existing codes are available in the code selection context menu. Click on a code in the code explorer to limit the selectable codes to only the clicked code and all of its children. Click that code again to cancel the limitation.
+9. Create a new code. You can create codes on-the-fly when annotating images or texts: drag a bounding box or select text, then type the name of your coe in the context menu and click on 'Add ...'. Alternatively, you can click on the 'Add Code' button at the top of the Code Explorer. A dialog opens that allows to specify parent, name, color, and description of the new code.
+9. Edit an existing code. Use the code explorer to find the code you want to edit. Right-click the code and select the 'Edit code' option in the context menu, or click the 'pencil' icon. A dialog opens that allows to modify parent, name, color, and description of the code. Please note that it is not allowed to edit systems codes (codes that are written in ALL CAPS, like NAMED_ENTITY).
+
+## F the annotator
 
 ## Creating annotations
 
