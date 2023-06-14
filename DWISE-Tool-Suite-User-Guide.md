@@ -104,6 +104,7 @@ The D-WISE Tool Suite makes heavy use of various Machine Learning Models, especi
 * Digitales Propädeutikum - PECE, Universität Hamburg | https://www.pece.uni-hamburg.de/?q=content/digitales-propaedeutikum-digitale-kompetenzen)
 * forTEXT - Literatur Digital Erforschen | [fortext.org](https://fortext.net/)
 * Constellate - Teach, Learn, and Perform Text Analysis | [constellate.org](https://constellate.org/)
+* DigiPop Hamburg | https://digipophamburg.de/
 
 
 # LITERATURE
