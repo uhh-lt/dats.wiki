@@ -87,13 +87,3 @@ The most common way to delete  a document is described in the following.
 8. Use the Code Explorer. When creating annotations, you might have already noticed that all existing codes are available in the code selection context menu. Click on a code in the code explorer to limit the selectable codes to only the clicked code and all of its children. Click that code again to cancel the limitation.
 9. Create a new code. You can create codes on-the-fly when annotating images or texts: drag a bounding box or select text, then type the name of your coe in the context menu and click on 'Add ...'. Alternatively, you can click on the 'Add Code' button at the top of the Code Explorer. A dialog opens that allows to specify parent, name, color, and description of the new code.
 9. Edit an existing code. Use the code explorer to find the code you want to edit. Right-click the code and select the 'Edit code' option in the context menu, or click the 'pencil' icon. A dialog opens that allows to modify parent, name, color, and description of the code. Please note that it is not allowed to edit systems codes (codes that are written in ALL CAPS, like NAMED_ENTITY).
-
-## F the annotator
-
-## Creating annotations
-
-## Creating codes
-
-## Deleting annotations
-
-## Deleting codes
