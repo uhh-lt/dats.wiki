@@ -74,3 +74,15 @@ The most common way to delete  a document is described in the following.
 2. Find your project and click on the pencil icon in the bottom right. You are redirected to the project settings screen.
 3. Click on the 'Documents' tab, right next to 'Details'. This brings you to the document overview.
 4. In the list of all documents, find the document you want to delete and click the 'Trash bin' icon to remove it.
+
+# How to annotate documents
+
+## Opening the annotator
+
+## Creating annotations
+
+## Creating codes
+
+## Deleting annotations
+
+## Deleting codes
