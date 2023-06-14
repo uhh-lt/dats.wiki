@@ -2,11 +2,9 @@ _This guide introduces you to the D-WISE Tool Suite and how to use its functiona
 
 
 # STRUCTURE
-* DWISE Tool Suite Handbook
+* DWISE Tool Suite User Guide
 
 * FAQs
-
-* Related Work
 
 * Literature
 
@@ -84,6 +82,9 @@ The D-WISE Tool Suite makes heavy use of various Machine Learning Models, especi
 Die FAQs werden mit der Zeit ergänzt
 
 # Glossar
+
+Terminologien, Konzepte, Quellen
+
 
 
 
