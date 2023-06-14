@@ -4,16 +4,11 @@ _This guide introduces you to the D-WISE Tool Suite and how to use its functiona
 # DWISE TOOL SUITE USER GUIDE
 for Guiding the Workflow in DWISE Tool Suite
 
-## Overview
+## Project Description
 * [DWISE: www.dwise.uni-hamburg.de](https://www.dwise.uni-hamburg.de/)
 
-### Project Description
+### Ethics, Data Security & Data Storage
 
-### Data Security & Data Storage
-
-### Ethics
-
-### Links
 
 ## How To Digital Discourse Analysis? Being Alice in DWISE Tool Suite
 
