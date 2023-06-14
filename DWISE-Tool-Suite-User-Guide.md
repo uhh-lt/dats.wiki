@@ -64,12 +64,12 @@ The D-WISE Tool Suite makes heavy use of various Machine Learning Models, especi
 >> * Spacy NER (de): [de_core_news_lg](https://spacy.io/models/de#de_core_news_lg)
 >> * Spacy NER (it): [it_core_news_lg](https://spacy.io/models/it#it_core_news_lg)
 >> * Object Detection
->> * [DETR model with ResNet-50 backbone by facebook](https://huggingface.co/facebook/detr-resnet-50)
+** [DETR model with ResNet-50 backbone by facebook](https://huggingface.co/facebook/detr-resnet-50)
 >> * Image Caption Generation
->> * [Vision Transformer + GPT-2 for Image Captioning by nlpconnect](https://huggingface.co/nlpconnect/vit-gpt2-image-captioning)
+** [Vision Transformer + GPT-2 for Image Captioning by nlpconnect](https://huggingface.co/nlpconnect/vit-gpt2-image-captioning)
 >> * Multi-modal Similarity Search
->> * Text Encoder: [CLIP-based sentence-transformer](https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1)
->> * Image Encoder: [CLIP](https://huggingface.co/sentence-transformers/clip-ViT-B-32)
+** Text Encoder: [CLIP-based sentence-transformer](https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1)
+** Image Encoder: [CLIP](https://huggingface.co/sentence-transformers/clip-ViT-B-32)
 
 
 # FAQs
