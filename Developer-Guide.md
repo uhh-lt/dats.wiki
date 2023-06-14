@@ -82,5 +82,18 @@ To implement the CRUD object, first, create a new file in `backend/src/app/core/
 # Frontend Guide
 The frontend is written in TypeScript using [React](https://reactjs.org/). It was bootstrapped with [Create React App](https://create-react-app.dev/).
 
+## Development Setup
+
+### Requirements
+* Linux machine with Nvidia GPU
+* Docker
+* Node v18
+
+### Step-by-step instructions
+1. Clone this repository `git clone https://github.com/uhh-lt/dwts.git`
+2. Install dependencies with npm `cd frontend && npm install -f && npm run prepare`
+3. Configure and start the docker containers. In the `docker` directory, you will find a `.env` file to configure various settings. Note down the values of `API_PORT` and `CONTENT_SERVER_EXPOSED`, which you will need later. Also, please note `DWISE_BACKEND_CONFIG`, which links to `backend/src/configs/default.yaml` per default. There, you can make additional adjustments like specifying whether certain services should run on CPU (cpu) or GPU (cuda). Next, run the script `./setup-folders.sh` to automatically create directories for storing and caching ML models as well as uploaded documents. Finally, run `docker compose up -d` to start all docker containers. Use `docker compose -f docker-compose-dev.yml ps` to check that all containers are running.
+4. Configure and start the frontend. In `frontend/.env.development`, configure `REACT_APP_SERVER` and `REACT_APP_CONTENT` with the values from the previous step (`API_PORT` and `CONTENT_SERVER_EXPOSED`). Finally, run `npm run start` to start the frontend. Check `http://localhost:3000` that everything is working.
+
 # DevOps Guide
 We use docker-compose to deploy the DWTS and GH Actions for CI/CD
