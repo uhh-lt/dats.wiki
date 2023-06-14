@@ -80,7 +80,20 @@ To implement the CRUD object, first, create a new file in `backend/src/app/core/
 
 
 # Frontend Guide
-The frontend is written in TypeScript using [React](https://reactjs.org/). It was bootstrapped with [Create React App](https://create-react-app.dev/).
+
+## Intro and Structure
+
+The frontend is written in TypeScript using [React](https://reactjs.org/), bootstrapped with [Create React App](https://create-react-app.dev/). Itis organized in directories each responsible for different tasks.
+
+* `frontend/src/api` -> custom [TanStack Query](https://tanstack.com/query/latest) hooks to communicate with the backend via the automatically generated API client in `openapi`.
+* `frontend/src/components` -> reusable UI components
+* `frontend/src/features` -> components that implement logic and access the API to build a feature. These features are used across the app and are not specific to a certain route.
+* `frontend/src/layouts` -> different page layouts used by the routing library. 
+* `frontend/src/plugins` -> configuration files to customize the behavior of various plugins.
+* `frontend/src/router` -> configuration of the [React Router](https://reactrouter.com/en/main).
+* `frontend/src/store` -> configuration of the global store - [Redux Toolkit](https://redux-toolkit.js.org/).
+* `frontend/src/view` -> the main directory of the app. Every subfolder corresponds to a route. All features specific only to the corresponding route are implemented here.
+
 
 ## Development Setup
 
@@ -94,6 +107,16 @@ The frontend is written in TypeScript using [React](https://reactjs.org/). It wa
 2. Install dependencies with npm `cd frontend && npm install -f && npm run prepare`
 3. Configure and start the docker containers. In the `docker` directory, you will find a `.env` file to configure various settings. Note down the values of `API_PORT` and `CONTENT_SERVER_EXPOSED`, which you will need later. Also, please note `DWISE_BACKEND_CONFIG`, which links to `backend/src/configs/default.yaml` per default. There, you can make additional adjustments like specifying whether certain services should run on CPU (cpu) or GPU (cuda). Next, run the script `./setup-folders.sh` to automatically create directories for storing and caching ML models as well as uploaded documents. Finally, run `docker compose up -d` to start all docker containers. Use `docker compose -f docker-compose-dev.yml ps` to check that all containers are running.
 4. Configure and start the frontend. In `frontend/.env.development`, configure `REACT_APP_SERVER` and `REACT_APP_CONTENT` with the values from the previous step (`API_PORT` and `CONTENT_SERVER_EXPOSED`). Finally, run `npm run start` to start the frontend. Check `http://localhost:3000` that everything is working.
+
+## Communication with the backend
+
+The backend uses FastAPI to serve an accessible API that follows the OpenAPI standard.
+We consume this API by automatically generating an OpenAPI client with [OpenAPI Typescript Codegen](https://github.com/ferdikoomen/openapi-typescript-codegen) and build hooks around that with [TanStack Query](https://tanstack.com/query/latest), that can be conveniently used in all components.
+
+In case the backend is updated and offers new API endpoints, the following steps must be performed to make them available in the frontend:
+1. Download the new OpenAPI specification of the backend. Run `npm run update-api`. You probably have to set the correct backend API_PORT in `frontend/package.json` scripts > update-api for this to work.
+2. Generate the new client. Run `npm run generate-dev`. This command deletes everything in `frontend/src/api/openapi`, generates new code, and formats it with prettier. 
+3. Implement a new Hook in `frontend/src/api`.
 
 # DevOps Guide
 We use docker-compose to deploy the DWTS and GH Actions for CI/CD
