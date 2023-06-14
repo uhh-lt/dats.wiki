@@ -55,5 +55,22 @@ The following search & filter options are only available when you are reading a 
 * Add a annotation filter. When reading the document, you will notice automatically generated annotations. Right click the annotation (e.g. Person: Merkel), and select the 'Add filter: Person: Merkel' option in the context menu. This will add the filter 'Person: Merkel' and consequently, only documents that contain this exact annotation are returned.
 * Perform sentence similarity search. When hovering over a sentence, you will notice a highlight. Right click the sentence, and select the 'Find similar sentences' option in the context menu. This will discard all existing filters, and find sentences with a similar meaning. It is also possible to right click images and perform the 'Find similar sentences' search.
 * Perform image similarity search. When hovering over a sentence, you will notice a highlight. Right click the sentence, and select the 'Find similar images' option in the context menu. This will discard all existing filters, and find images that related to that sentence. It is also possible to right click images and perform the 'Find similar images' search.
-3. All added filters are shown right below the search and tool bar. You can click on the 'x' icon to remove a specific filter. You can remove all filters by clicking on the 'x' icon in the right side of the search bar.
-4. Please note that annotation filters are clickable. When you are reading a document in the document viewer, you can click on a filter (e.g. Person: Merkel) to jump between the mentions of 'Merkel'.
+3. Use the page navigation on the right side of the toolbar to browse through the search results.
+4. All added filters are shown right below the search and tool bar. You can click on the 'x' icon to remove a specific filter. You can remove all filters by clicking on the 'x' icon in the right side of the search bar.
+5. Please note that annotation filters are clickable. When you are reading a document in the document viewer, you can click on a filter (e.g. Person: Merkel) to jump between all mentions of 'Merkel'.
+
+# How to tag documents
+There are many ways to tag your documents. Whenever you encounter a document in the D-WISE Tool Suite, try to right-click it and choose the 'Change tags' option in the context menu.
+The most common way to tag documents is described in the following.
+1. Navigate to the search view. Therefore, open your project and click on 'Search' in the bottom navigation bar.
+2. (optional) search & filter your documents.
+3. Select documents: a) In the toolbar, right below the search bar, click on the check box to select all visible documents. b) Alternatively, you can click on the check box in the top right corner of a document to add it to your selection. The number of selected documents is shown in the toolbar.
+4. Click the tag icon, right next to the number of selected documents. Use this menu to search, add and apply tags to the selected documents.
+
+# How to delete a document
+There are many ways to delete your documents. Whenever you encounter a document in the D-WISE Tool Suite, try to right-click it and choose the 'Delete document' option in the context menu.
+The most common way to delete  a document is described in the following.
+1. Navigate to the project overview. Therefore, in the top bar, left to the 'DWTS' lettering, click on the burger menu icon. The navigation drawer opens on the left. Click the first item called 'Projects'. You are redirected to the project overview.
+2. Find your project and click on the pencil icon in the bottom right. You are redirected to the project settings screen.
+3. Click on the 'Documents' tab, right next to 'Details'. This brings you to the document overview.
+4. In the list of all documents, find the document you want to delete and click the 'Trash bin' icon to remove it.
