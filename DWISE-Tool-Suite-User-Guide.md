@@ -29,6 +29,7 @@ for Guiding the Workflow in DWISE Tool Suite
 
 ## How To SKAD? An Introduction into Discourse Analysis and the Sociology of Knowledge Approach to Discourse
 ### Discourse Analysis Step-by-Step
+* Getting Started
 * Research Question Definition
 * Material Source Detection (Digital/Analog)
 * Data Crawling
