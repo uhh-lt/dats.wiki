@@ -2,11 +2,10 @@ _This guide introduces you to the D-WISE Tool Suite and how to use its functiona
 
 
 # STRUCTURE
-* DWISE Tool Suite User Guide
+* User Guide
 
 * FAQs
 
-* Literature
 
 
 
@@ -22,11 +21,10 @@ for Guiding the Workflow in DWISE Tool Suite
 
 ### Ethics
 
-
 ### Links
 
-## How To SKAD? An Introduction into Discourse Analysis and the Sociology of Knowledge Approach to Discourse
-### Discourse Analysis Step-by-Step
+
+### Digital Discourse Analysis Step-by-Step: Being Alice in DWISE Tool Suite
 * Getting Started
 * Research Question Definition
 * Material Source Detection (Digital/Analog)
@@ -41,40 +39,21 @@ for Guiding the Workflow in DWISE Tool Suite
 * Research Reflection
 * Research Documentation
 
-### Grounded Theory
 
-### SKAD Introduction
 
-### Analytical Concepts
 
-## How To Digital Discourse Analysis? Being Alice in DWISE Tool Suite
+## How To Digital Discourse Analysis? 
 
-### How To Digital SKAD in DWTS
+
 
 ### DWTS Workflow & Step-by-Step
 
 ### Video Tutorials
 
-### Wiki
 
-### Glossar
 
-## Developers Guide
 
-### Machine Learning Models
-The D-WISE Tool Suite makes heavy use of various Machine Learning Models, especially during the import and pre-processing of documents. Here, we list all models that are currently in use.
 
-> * Named Entity Recognition
->> * Spacy NER (eng): [en_core_web_trf](https://spacy.io/models/en#en_core_web_trf)
->> * Spacy NER (de): [de_core_news_lg](https://spacy.io/models/de#de_core_news_lg)
->> * Spacy NER (it): [it_core_news_lg](https://spacy.io/models/it#it_core_news_lg)
-> * Object Detection
->> * [DETR model with ResNet-50 backbone by facebook](https://huggingface.co/facebook/detr-resnet-50)
-> * Image Caption Generation
->> * [Vision Transformer + GPT-2 for Image Captioning by nlpconnect](https://huggingface.co/nlpconnect/vit-gpt2-image-captioning)
-> * Multi-modal Similarity Search
->> * Text Encoder: [CLIP-based sentence-transformer](https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1)
->> * Image Encoder: [CLIP](https://huggingface.co/sentence-transformers/clip-ViT-B-32)
 
 
 # FAQs
@@ -82,10 +61,13 @@ The D-WISE Tool Suite makes heavy use of various Machine Learning Models, especi
 Die FAQs werden mit der Zeit ergänzt
 
 # Glossar
-
+Grounded Theory
 Terminologien, Konzepte, Quellen
+Kernfunktionalitäten
+SKAD Introduction
+Analytical Concepts
 
-
+# Feedback & To Dos
 
 
 
