@@ -1,6 +1,6 @@
 # Intro
 
-Here you can find a collection of guides on how to collaborate to the D-WISE Tool Suite as a developer.
+Here you can find a collection of guides on how to collaborate to the D-WISE Tool Suite (DWTS) as a developer.
 
 The DWTS is developed as a client-server application and gets deployed via docker-compose. Since backend and frontend development is very different, this guide is further separated.
 
@@ -8,7 +8,7 @@ The DWTS is developed as a client-server application and gets deployed via docke
 
 ## Intro and Structure
 
-The backend is written in python and is organized in directories each responsible for different tasks.
+The backend is written in Python and is organized in directories each responsible for different tasks.
 
 * `backend/src/api` -> REST API endpoints consumed by the frontend (or other clients)
 * `backend/src/app/core` -> core backend logic such as the data model, internal service modules, search and analysis functionality
@@ -16,15 +16,49 @@ The backend is written in python and is organized in directories each responsibl
 * `backend/src/test` -> unit, integration, and e2e tests 
 * `backend/src/configs` -> configuration files to customize the backend behavior _(handle with care!)_
 
+## Development Setup
+
+### Requirements
+* Linux machine with Nvidia GPU
+* Docker
+* Conda
+
+### Step-by-step instructions
+1. Clone this repository `git clone https://github.com/uhh-lt/dwts.git`
+2. Install dependencies with conda `conda env create -f backend/environment.yml`
+3. Configure and start the docker containers. In the `docker` directory, you will find a `.env` file to configure various settings. Please note ´DWISE_BACKEND_CONFIG´, which links to ´backend/src/configs/default.yaml´ per default. There, you can make additional adjustments like specifying whether certain services should run on CPU (cpu) or GPU (cuda). Next, run the script ´./setup-folders.sh´ to automatically create directories for storing and caching ML models as well as uploaded documents. Finally, run `docker compose -f docker-compose-dev.yml up -d` to start all docker containers. Use ´docker compose -f docker-compose-dev.yml ps´ to check that all containers are running.
+4. Configure and start the backend API. In `backend/.env` you can configure various settings. Match them with the settings of `docker/.env`, so that the backend API can successfully connect to the containers (PostgreSQL DB, Elasticsearch, ...). Please note ´DWISE_BACKEND_CONFIG´, which links to ´backend/src/configs/default_localhost_dev.yaml´ per default, where you can make additional adjustments. Finally, run ´python main.py´ to start the FastAPI backend. The following config (launch.json) is recommended to use with VSCODE:
+´´´
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: main.py",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/backend/src/main.py",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/backend/src",
+        "HUGGINGFACE_HUB_CACHE": "${workspaceFolder}/docker/models_cache",
+        "TRANSFORMERS_CACHE": "${workspaceFolder}/docker/models_cache",
+        "TORCH_HOME": "${workspaceFolder}/docker/models_cache"
+      }
+    },
+  ]
+}
+´´´
+
 ## Data Model
 
-The Data Model (DM) (located at `backend/src/app/core/data/`) is the core of the DWTS and represents all it's entities. The DM is based on [sqlalchemy](https://www.sqlalchemy.org/) and [pydantic](https://docs.pydantic.dev/). Although sqlalchemy is (mostly) database agnostic, the intended DB for the DWTS DM is [postgres](https://www.postgresql.org/).
+The Data Model (DM) (located at `backend/src/app/core/data/`) is the core of the DWTS and represents all it's entities. The DM is based on [sqlalchemy](https://www.sqlalchemy.org/) and [pydantic](https://docs.pydantic.dev/). Although sqlalchemy is (mostly) database agnostic, the intended database for the DWTS DM is [PostgreSQL](https://www.postgresql.org/).
 
 The entities (i.e. database tables) are based on `sqlalchemy` and are located in `backend/src/app/core/data/orm` -- ORM stands for Object-Relational Mapping and defines the bridge between python classes and objects and the database. To perform Create-Read-Update-Delete (CRUD) operations we use the interfaces defined in `backend/src/app/core/data/crud`. To transfer entities between the frontend and the backend (and also often internally in the backend) we make use the DTOs (Data Transfer Objects) based on `pydantic`, which are located in `backend/src/app/core/data/dto`.
 
 ### How to extend the Data Model
 
-In this guide you will learn all steps necessary to extend the DWTS Data Model.
+In this guide, you will learn all steps necessary to extend the DWTS Data Model.
 
 **Please always have a look at implementations of other existing entities for examples and coding/naming conventions!**
 
@@ -39,14 +73,14 @@ To register the ORM import the class in the SQLService (`backend/src/app/core/da
 ⚠️ Note that we currently do not support DB migrations, which can lead to problems when extending the DM with an old, i.e., not fresh, database. In a future version, when `alembic` DB migrations are supported, we will update this guide!
 
 #### Step 3: Define the DTOs
-To define the DTOs, first create a new file in `backend/src/app/core/data/dto` with the same filename as the ORM file. In that file, add the DTOs as separate classes that inherit from each other (if possible).
+To define the DTOs, first, create a new file in `backend/src/app/core/data/dto` with the same filename as the ORM file. In that file, add the DTOs as separate classes that inherit from each other (if possible).
 
 #### Step 4: Implement CRUD
-To implement the CRUD object, first create a new file in `backend/src/app/core/data/crud` with the same filename as the ORM and DTO file. In that file create a CRUD class that inherits from `CRUDBase` with the DTOs from the previous step. This already provides basic CRUD operations. If you need to customize or add operations, implement the respective methods in this class.
+To implement the CRUD object, first, create a new file in `backend/src/app/core/data/crud` with the same filename as the ORM and DTO file. In that file, create a CRUD class that inherits from `CRUDBase` with the DTOs from the previous step. This already provides basic CRUD operations. If you need to customize or add operations, implement the respective methods in this class.
 
 
 # Frontend Guide
-The frontend is written in typescript using [react](https://reactjs.org/)
+The frontend is written in TypeScript using [React](https://reactjs.org/). It was bootstrapped with [Create React App](https://create-react-app.dev/).
 
 # DevOps Guide
 We use docker-compose to deploy the DWTS and GH Actions for CI/CD
