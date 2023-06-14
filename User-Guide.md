@@ -23,8 +23,9 @@ for Guiding the Workflow in DWISE Tool Suite
 
 ### Links
 
+## How To Digital Discourse Analysis? Being Alice in DWISE Tool Suite
 
-### Digital Discourse Analysis Step-by-Step: Being Alice in DWISE Tool Suite
+### Digital Discourse Analysis Workflow & Step-by-Step
 * Getting Started
 * Research Question Definition
 * Material Source Detection (Digital/Analog)
@@ -40,34 +41,22 @@ for Guiding the Workflow in DWISE Tool Suite
 * Research Documentation
 
 
-
-
-## How To Digital Discourse Analysis? 
-
-
-
-### DWTS Workflow & Step-by-Step
-
 ### Video Tutorials
 
 
-
-
-
-
-
-# FAQs
+# Knowledge-Base
+## FAQs
 
 Die FAQs werden mit der Zeit ergänzt
 
-# Glossar
+## Glossar
 Grounded Theory
 Terminologien, Konzepte, Quellen
 Kernfunktionalitäten
 SKAD Introduction
 Analytical Concepts
 
-# Feedback & To Dos
+## Feedback & To Dos
 
 
 
