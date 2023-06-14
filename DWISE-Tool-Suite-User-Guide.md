@@ -61,7 +61,10 @@ for Guiding the Workflow in DWISE Tool Suite
 * InsightsNET
 * DARIAH-EU
 * CATMA
-* labelsleuth
+* VOYANT
+* AntConc
+* CodeAnno
+* LabelSleuth
 * /*POEM
 
 
