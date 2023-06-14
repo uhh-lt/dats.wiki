@@ -73,6 +73,10 @@ labelsleuth
 # LITERATURE
 
 ## Introductory Literature
+* Biemann, Chris, Gerhard Heyer, and Uwe Quasthoff. Wissensrohstoff Text: eine Einführung in das Text Mining. 2., Wesentlich überarbeitete Auflage. Lehrbuch. Wiesbaden [Heidelberg]: Springer Vieweg, 2022. https://doi.org/10.1007/978-3-658-35969-0.
+* Strauss, Anselm, and Juliet Corbin. Grounded Theory: Grundlagen Qualitativer Sozialforschung. Weinheim: Beltz PsychologieVerlagsUnion., 1996.
+* Glaser, Barney G., and Anselm L. Strauss. The Discovery of Grounded Theory: Strategies for Qualitative Research. 5. paperback print. New Brunswick: Aldine Transaction, 2010.
+* Keller, Reiner. Wissenssoziologische Diskursanalyse: Grundlegung eines Forschungsprogramms. 2. Aufl. Wiesbaden: VS Verlag für Sozialwissenschaften, 2008.
 
 ## DWISE Publications
 
