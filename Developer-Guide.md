@@ -26,9 +26,9 @@ The backend is written in Python and is organized in directories each responsibl
 ### Step-by-step instructions
 1. Clone this repository `git clone https://github.com/uhh-lt/dwts.git`
 2. Install dependencies with conda `conda env create -f backend/environment.yml`
-3. Configure and start the docker containers. In the `docker` directory, you will find a `.env` file to configure various settings. Please note ´DWISE_BACKEND_CONFIG´, which links to ´backend/src/configs/default.yaml´ per default. There, you can make additional adjustments like specifying whether certain services should run on CPU (cpu) or GPU (cuda). Next, run the script ´./setup-folders.sh´ to automatically create directories for storing and caching ML models as well as uploaded documents. Finally, run `docker compose -f docker-compose-dev.yml up -d` to start all docker containers. Use ´docker compose -f docker-compose-dev.yml ps´ to check that all containers are running.
-4. Configure and start the backend API. In `backend/.env` you can configure various settings. Match them with the settings of `docker/.env`, so that the backend API can successfully connect to the containers (PostgreSQL DB, Elasticsearch, ...). Please note ´DWISE_BACKEND_CONFIG´, which links to ´backend/src/configs/default_localhost_dev.yaml´ per default, where you can make additional adjustments. Finally, run ´python main.py´ to start the FastAPI backend. The following config (launch.json) is recommended to use with VSCODE:
-´´´
+3. Configure and start the docker containers. In the `docker` directory, you will find a `.env` file to configure various settings. Please note `DWISE_BACKEND_CONFIG`, which links to `backend/src/configs/default.yaml` per default. There, you can make additional adjustments like specifying whether certain services should run on CPU (cpu) or GPU (cuda). Next, run the script `./setup-folders.sh` to automatically create directories for storing and caching ML models as well as uploaded documents. Finally, run `docker compose -f docker-compose-dev.yml up -d` to start all docker containers. Use `docker compose -f docker-compose-dev.yml ps` to check that all containers are running.
+4. Configure and start the backend API. In `backend/.env` you can configure various settings. Match them with the settings of `docker/.env`, so that the backend API can successfully connect to the containers (PostgreSQL DB, Elasticsearch, ...). Please note `DWISE_BACKEND_CONFIG`, which links to `backend/src/configs/default_localhost_dev.yaml` per default, where you can make additional adjustments. Finally, run `python main.py` to start the FastAPI backend. The following config (launch.json) is recommended to use with VSCODE:
+```
 {
   "version": "0.2.0",
   "configurations": [
@@ -48,7 +48,7 @@ The backend is written in Python and is organized in directories each responsibl
     },
   ]
 }
-´´´
+```
 
 ## Data Model
 
