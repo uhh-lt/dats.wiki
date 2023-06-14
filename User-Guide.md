@@ -1,15 +1,7 @@
 _This guide introduces you to the D-WISE Tool Suite and how to use its functionality._
 
 
-# STRUCTURE
-* User Guide
-
-* FAQs
-
-
-
-
-# DWISE TOOL SUITE HANDBOOK
+# DWISE TOOL SUITE USER GUIDE
 for Guiding the Workflow in DWISE Tool Suite
 
 ## Overview
