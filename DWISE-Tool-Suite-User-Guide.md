@@ -1,4 +1,4 @@
-_This guide introduces you to the D-WISE Toolsuite and how to use its functionality._
+_This guide introduces you to the D-WISE Tool Suite and how to use its functionality._
 
 
 # STRUCTURE
@@ -24,31 +24,31 @@ _This guide introduces you to the D-WISE Toolsuite and how to use its functional
 # DWISE TOOL SUITE HANDBOOK
 for Guiding the Workflow in DWISE Tool Suite
 
-### How To SKAD? An Introduction into Discourse Analysis and the Sociology of Knowledge Approach to Discourse
+## How To SKAD? An Introduction into Discourse Analysis and the Sociology of Knowledge Approach to Discourse
 
-### How To Digital Discourse Analysis? Being Alice in DWISE Tool Suite
+## How To Digital Discourse Analysis? Being Alice in DWISE Tool Suite
 
-#### Workflow & Step-by-Step
+### Workflow & Step-by-Step
 
-#### Video Tutorials
+### Video Tutorials
 
 
 # RELATED WORK
 
-### Relevant Tools
+## Relevant Tools
 
-### Relevant Machine Learning Models
+## Relevant Machine Learning Models
 
-### Relevant Tutorials
+## Relevant Tutorials
 
-### Related Work & Relevant Projects
+## Related Work & Relevant Projects
 
 
 # LITERATURE
 
-### Introductory Literature
+## Introductory Literature
 
-### DWISE Publications
+## DWISE Publications
 
 
 
