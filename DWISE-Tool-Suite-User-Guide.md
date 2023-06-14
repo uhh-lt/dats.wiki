@@ -22,6 +22,19 @@ for Guiding the Workflow in DWISE Tool Suite
 ### Links
 
 ## How To SKAD? An Introduction into Discourse Analysis and the Sociology of Knowledge Approach to Discourse
+### Discourse Analysis Step-by-Step
+* Research Question Definition
+* Material Source Detection (Digital/Analog)
+* Data Crawling
+* Data Import
+* Data Pre-Processing
+* Data Management
+* Data Analysis
+* Data Visualization
+* Data Interpretation
+* Data Export
+* Research Reflection
+* Research Documentation
 
 ### Grounded Theory
 
