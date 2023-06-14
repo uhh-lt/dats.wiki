@@ -1,3 +1,4 @@
+# STRUCTURE
 DWISE HANDBOOK for Guiding the Workflow in DWISE Tool Suite
 
 1. Work Steps
