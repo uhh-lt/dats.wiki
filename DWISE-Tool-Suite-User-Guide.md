@@ -58,12 +58,16 @@ for Guiding the Workflow in DWISE Tool Suite
 ## Related Work, Tools, and Projects 
 * WebAnno
 * New/s/leak
-* catma
+* InsightsNET
+* DARIAH-EU
+* CATMA
 * labelsleuth
+* /*POEM
+
 
 ## Relevant Tutorials & Introductions
 * Digitales Propädeutikum - PECE, Universität Hamburg | https://www.pece.uni-hamburg.de/?q=content/digitales-propaedeutikum-digitale-kompetenzen)
-* forText - Literatur Digital Erforschen | [fortext.org](https://fortext.net/)
+* forTEXT - Literatur Digital Erforschen | [fortext.org](https://fortext.net/)
 * Constellate - Teach, Learn, and Perform Text Analysis | [constellate.org](https://constellate.org/)
 
 
