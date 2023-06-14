@@ -1,8 +1,8 @@
-# USER GUIDE
+**# USER GUIDE**
 _This guide introduces you to the D-WISE Toolsuite and how to use its functionality._
 
 
-## Structure
+## STRUCTURE
 * DWISE Tool Suite Handbook for Guiding the Workflow in DWISE Tool Suite
 
 * Work Steps
@@ -34,7 +34,7 @@ for Guiding the Workflow in DWISE Tool Suite
 #### Video Tutorials
 
 
-## Related Works
+## RELATED WORK
 
 ### Relevant Tools
 
@@ -45,7 +45,7 @@ for Guiding the Workflow in DWISE Tool Suite
 ### Related Work & Relevant Projects
 
 
-## Literature
+## LITERATURE
 
 ### Introductory Literature
 
