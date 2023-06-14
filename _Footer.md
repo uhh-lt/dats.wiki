@@ -1,19 +1,23 @@
-# Structure
+# DWISE TOOL SUITE HANDBOOK
+for Guiding the Workflow in DWISE Tool Suite
 
-DWISE HANDBOOK for Guiding the Workflow in DWISE Tool Suite
+## Structure
 
-Work Steps
+### Work Steps
 
-Guidelines Written Handbook (Digital Booklet) Video Tutorials Wiki (Github) How To (Github) FAQs (Github) How To WDA Glossar
+### Guidelines Written Handbook (Digital Booklet) Video Tutorials Wiki (Github) How To (Github) FAQs (Github) How To WDA Glossar
 
-Relevant Tools
+### Relevant Tools
 
-Relevant Machine Learning Models
+### Relevant Machine Learning Models
 
-Relevant Tutorials
+### Relevant Tutorials
 
-Related Work & Relevant Projects
+### Related Work & Relevant Projects
 
-Introductory Literature
+### Introductory Literature
 
-DWISE Publications
+### DWISE Publications
+
+
+## # DWISE Tool Suite Handbook
