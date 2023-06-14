@@ -60,7 +60,7 @@ for Guiding the Workflow in DWISE Tool Suite
 * labelsleuth
 
 ## Relevant Tutorials & Introductions
-* [Digitales Propädeutikum - PECE] (https://www.pece.uni-hamburg.de/?q=content/digitales-propaedeutikum-digitale-kompetenzen)
+* [pece.uni-hamburg.de/?q=content/digitales-propaedeutikum-digitale-kompetenzen] (https://www.pece.uni-hamburg.de/?q=content/digitales-propaedeutikum-digitale-kompetenzen)
 * [fortext.org](https://fortext.net/)
 * [constellate.org](https://constellate.org/)
 
