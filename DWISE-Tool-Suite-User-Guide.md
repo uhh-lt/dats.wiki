@@ -54,14 +54,14 @@ for Guiding the Workflow in DWISE Tool Suite
 # RELATED WORK
 
 ## Related Work, Tools, and Projects 
-* fortext
 * WebAnno
 * New/s/leak
 * catma
 * labelsleuth
 
-## Relevant Tutorials
-* constellate.org
+## Relevant Tutorials & Introductions
+* [fortext.org](https://fortext.net/)
+* [constellate.org](https://constellate.org/)
 
 
 # LITERATURE
