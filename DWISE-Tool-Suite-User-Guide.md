@@ -1,4 +1,4 @@
-# User Guide
+# USER GUIDE
 _This guide introduces you to the D-WISE Toolsuite and how to use its functionality._
 
 
@@ -22,12 +22,19 @@ _This guide introduces you to the D-WISE Toolsuite and how to use its functional
 * DWISE Publications
 
 
-# DWISE TOOL SUITE HANDBOOK
+## DWISE TOOL SUITE HANDBOOK
 for Guiding the Workflow in DWISE Tool Suite
 
-### Work Steps
+### How To SKAD? An Introduction into Discourse Analysis and the Sociology of Knowledge Approach to Discourse
 
-### Guidelines Written Handbook (Digital Booklet) Video Tutorials Wiki (Github) How To (Github) FAQs (Github) How To WDA Glossar
+### How To Digital Discourse Analysis? Being Alice in DWISE Tool Suite
+
+#### Workflow & Step-by-Step
+
+#### Video Tutorials
+
+
+## Related Works
 
 ### Relevant Tools
 
@@ -36,6 +43,9 @@ for Guiding the Workflow in DWISE Tool Suite
 ### Relevant Tutorials
 
 ### Related Work & Relevant Projects
+
+
+## Literature
 
 ### Introductory Literature
 
