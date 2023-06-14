@@ -23,6 +23,8 @@ for Guiding the Workflow in DWISE Tool Suite
 
 ## How To SKAD? An Introduction into Discourse Analysis and the Sociology of Knowledge Approach to Discourse
 
+### Grounded Theory
+
 ### SKAD Introduction
 
 ### Analytical Concepts
