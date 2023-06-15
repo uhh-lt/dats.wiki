@@ -91,19 +91,19 @@ The most common way to delete  a document is described in the following.
 # How to work with memos
 The D-WISE Tool Suite allows to attach memos to almost all objects. This includes documents, tags, codes and annotations. You will notice the memo icon (comment icon) whenever memos can be created for the object. You can also try right-clicking documents, tags, codes or annotations and select the 'Memo' option in the context menu.
 
-## Creating a memo:
+### Creating a memo
 1. Click on the memo icon (comment icon) of the object of your choice.
 2. The 'Create Memo' Dialog is opened automatically. Enter title and content of your memo and save the information with the 'Create Memo' button.
 
-## Editing a memo:
+### Editing a memo
 1. Click on the memo icon (comment icon) of the object of your choice. If the object does not have a memo attached to it, the 'Create Memo' Dialog is opened. Otherwise ...
 2. The 'Edit Memo" Dialog is opened automatically. Change title and/or content of your memo and save the information with the 'Update Memo' button.
 
-## Deleting a memo:
+### Deleting a memo
 1. Click on the memo icon (comment icon) of the object of your choice.
 2. The 'Edit Memo" Dialog is opened automatically. Click the 'Delete Memo' button. Warning: This operation is irreversible.
 
-## View & search your memos:
+### View & search your memos
 1. Navigate to the logbook view. Therefore, open your project and click on 'Logbook' in the bottom navigation bar.
 2. See the list of your memos on the right side of the screen. You can edit the memos by hovering over it and clicking the 'pencil' icon in the bottom left corner.
 3. Use the search bar at the top to perform a keyword search. Please note, this search returns all memos whose content (not the title) contains the keyword. Further, you can specify the 'Attached to' parameter. Using this option, you can e.g. find all memos that you attached to documents.
