@@ -88,6 +88,18 @@ The most common way to delete  a document is described in the following.
 9. Create a new code. You can create codes on-the-fly when annotating images or texts: drag a bounding box or select text, then type the name of your coe in the context menu and click on 'Add ...'. Alternatively, you can click on the 'Add Code' button at the top of the Code Explorer. A dialog opens that allows to specify parent, name, color, and description of the new code.
 9. Edit an existing code. Use the code explorer to find the code you want to edit. Right-click the code and select the 'Edit code' option in the context menu, or click the 'pencil' icon. A dialog opens that allows to modify parent, name, color, and description of the code. Please note that it is not allowed to edit systems codes (codes that are written in ALL CAPS, like NAMED_ENTITY).
 
+# How to add metadata to a document
+1. Open the document. Therefore, open your project, click on 'Search' in the bottom navigation bar and find the document of your interest. You can open the document by clicking on it.
+2. The Document Viewer is opened. Find and expand the 'Metadata' box right below the document's title by clicking on it.
+3. Click the 'Add' button at the bottom of the 'Metadata' box. A new metadata with 'Key' and 'Value will be created automatically.
+4. Edit both 'Key' and 'Value to your liking. The changes are saved automatically.
+
+# How to delete metadata from a document
+1. Open the document. Therefore, open your project, click on 'Search' in the bottom navigation bar and find the document of your interest. You can open the document by clicking on it.
+2. The Document Viewer is opened. Find and expand the 'Metadata' box right below the document's title by clicking on it.
+3. Find the metadata entry you want to delete. 
+4. Click on the 'Trash bin' icon on the right side of this entry to delete the metadata. Warning: This process is irreversible.
+
 # How to work with memos
 The D-WISE Tool Suite allows to attach memos to almost all objects. This includes documents, tags, codes and annotations. You will notice the memo icon (comment icon) whenever memos can be created for the object. You can also try right-clicking documents, tags, codes or annotations and select the 'Memo' option in the context menu.
 
