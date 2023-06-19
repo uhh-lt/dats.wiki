@@ -55,7 +55,7 @@ The backend is written in Python and is organized in directories each responsibl
 One container is built for the backend API and all celery workers as they share the same dependencies.
 The startup command (entrypoint) decides if the container is serving the API or running as a worker.
 The different entrypoints can be found at `backend/src/*_entrypoint.sh`, where every script corresponds to exactly one worker type.
-During
+The backend source code is copied into the container, so are the config files in `backend/src/configs`, which can be altered to configure various settings.
 
 1. Build docker container: `docker build -f Dockerfile -t uhhlt/dwts_backend:debian_dev_latest .`
 2. (optional) Push docker container: `docker push uhhlt/dwts_backend:debian_dev_latest`
