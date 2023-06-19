@@ -50,6 +50,16 @@ The backend is written in Python and is organized in directories each responsibl
 }
 ```
 
+
+## Docker (Containerization)
+One container is built for the backend API and all celery workers as they share the same dependencies.
+The startup command (entrypoint) decides if the container is serving the API or running as a worker.
+The different entrypoints can be found at `backend/src/*_entrypoint.sh`, where every script corresponds to exactly one worker type.
+During
+
+1. Build docker container: `docker build -f Dockerfile -t uhhlt/dwts_backend:debian_dev_latest .`
+2. (optional) Push docker container: `docker push uhhlt/dwts_backend:debian_dev_latest`
+
 ## Data Model
 
 The Data Model (DM) (located at `backend/src/app/core/data/`) is the core of the DWTS and represents all it's entities. The DM is based on [sqlalchemy](https://www.sqlalchemy.org/) and [pydantic](https://docs.pydantic.dev/). Although sqlalchemy is (mostly) database agnostic, the intended database for the DWTS DM is [PostgreSQL](https://www.postgresql.org/).
@@ -108,6 +118,15 @@ The frontend is written in TypeScript using [React](https://reactjs.org/), boots
 3. Configure and start the docker containers. In the `docker` directory, you will find a `.env` file to configure various settings. Note down the values of `API_PORT` and `CONTENT_SERVER_EXPOSED`, which you will need later. Also, please note `DWISE_BACKEND_CONFIG`, which links to `backend/src/configs/default.yaml` per default. There, you can make additional adjustments like specifying whether certain services should run on CPU (cpu) or GPU (cuda). Next, run the script `./setup-folders.sh` to automatically create directories for storing and caching ML models as well as uploaded documents. Finally, run `docker compose up -d` to start all docker containers. Use `docker compose -f docker-compose-dev.yml ps` to check that all containers are running.
 4. Configure and start the frontend. In `frontend/.env.development`, configure `REACT_APP_SERVER` and `REACT_APP_CONTENT` with the values from the previous step (`API_PORT` and `CONTENT_SERVER_EXPOSED`). Finally, run `npm run start` to start the frontend. Check `http://localhost:3000` that everything is working.
 
+## Docker (Containerization)
+When deploying the frontend, the React code is first bundled and then served via an NGINX web server. 
+In production mode, the NGINX web server also acts as a reverse proxy for communication with the backend.
+`frontend/.env.production/` is configured to make the backend api available at `/api` and the content server available at `/content`.
+The matching configuration of the NGINX web server is located at `/docker/nginx.conf`.
+
+1. Build docker container: `docker build -f Dockerfile -t uhhlt/dwts_frontend:latest .`
+2. (optional) Push docker container: `docker push uhhlt/dwts_frontend:latest`
+
 ## Communication with the backend
 
 The backend uses FastAPI to serve an accessible API that follows the OpenAPI standard.
@@ -118,5 +137,5 @@ In case the backend is updated and offers new API endpoints, the following steps
 2. Generate the new client. Run `npm run generate-dev`. This command deletes everything in `frontend/src/api/openapi`, generates new code, and formats it with prettier. 
 3. Implement a new Hook in `frontend/src/api`.
 
-# DevOps Guide
+# Deployment
 We use docker-compose to deploy the DWTS and GH Actions for CI/CD
