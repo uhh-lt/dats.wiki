@@ -138,4 +138,9 @@ In case the backend is updated and offers new API endpoints, the following steps
 3. Implement a new Hook in `frontend/src/api`.
 
 # Deployment
-We use docker-compose to deploy the DWTS and GH Actions for CI/CD
+Docker-compose is used to orchestrate the frontend, API, celery workers databases and other services that are used in the D-WISE Tool Suite.
+
+1. Configure ports and credentials in `/docker/.env`
+2. (optional) Note the environment variable `DWISE_BACKEND_CONFIG`, which links to `backend/src/configs/default_localhost_dev.yaml` per default, additional adjustments can be made.
+3. Set-up the folder structure with `sh /docker/setup-folders.sh`. This script creates `models_cache` for storing various ML models, `spacy_models` for storing various spaCy models for different languages, `backend_repo` for storing uploaded documents and `tika` that stores Java executables for Apache TIKA.
+4. Deploy the application with `docker compose up -d`. Check with `docker compose ps` that all containers are running.
