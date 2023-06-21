@@ -17,18 +17,19 @@ Ein Glossar
 ## Spezialdirskurs 
 ## Öffentlicher Diskurs
 # Diskursanalyse
+## Diskursarena/ Diskursfeld 
+## Diskursfragment
+## Diskursstrang 
+## Diskursposition 
+## Feinanalyse
+## Strukturanalyse
 ## Kritische Diskursanalyse 
 ## Wissenssoziologische Diskursanalyse
-# Diskursarena/ Diskursfeld 
-# Diskursfragment
-# Diskursstrang 
-# Diskursposition 
 # Dispositiv 
-# Directional Sampling 
+# Theoretical Sampling 
 # Embeddings 
 ## kontextualisierte Embeddings
 # Empirie
-# Feinanalyse
 # Frequenzanalyse
 # Hermeneutik
 # Heuristik 
@@ -41,12 +42,12 @@ Ein Glossar
 # Kommentar 
 # Konkordanzanalyse 
 # Kookurrenzanalyse 
-# Korpus 
+# Korpus/ Dossier 
 # Memo 
 # Mixed Method 
 # Modell 
 # Named Entity Recognition 
-# Narrative Strukturen/ Story line (WDA) 
+# Narrative Struktur/ Story line (WDA) 
 # Operationalisierung
 # Phänomenstruktur (WDA) 
 # Polysemie/ Polysemy 
@@ -59,7 +60,6 @@ Ein Glossar
 # Scrapen/ Scrapping
 # Shell/Kernel 
 # Simulation
-# Strukturanalyse
 # Subjektivierungsanalyse
 # Synonym 
 # Textklassifikation
