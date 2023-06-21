@@ -9,7 +9,7 @@ Glossary
 ## Open Coding
 ## Selective Coding
 # Collocation Analysis
-# Co-Occurrence Analysis
+# Coocurrence Analysis
 # Concordance Analysis
 # Corpus / Dossier
 # Crawling
