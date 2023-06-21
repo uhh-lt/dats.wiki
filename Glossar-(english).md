@@ -19,6 +19,13 @@ Glossary
 ## Nodes (Knoten)
 ## Operationalization
 ## Polysemy
+## Qualitative Analysis
+### Abduction
+### Deduction
+### Induction
+## Quantitative Analysis
+
+
 ## Scraping
 ## Shell / Kernel
 ## Simulation
@@ -65,14 +72,7 @@ Glossary
 ###### Interpretative Patterns (SKAD)
 ###### Narrative Structures / Story Line (SKAD)
 ###### Phenomenal Structure (SKAD)
-
-## Frequency Analysis
-## Qualitative Analysis
-### Abduction
-### Deduction
-### Induction
-## Quantitative Analysis
 ## Subjectification Analysis
 ## Topic Modelling / Cluster Analysis
-## Word Frequency Analysis
+## Word Frequency Analysis / Frequency Analysis
 
