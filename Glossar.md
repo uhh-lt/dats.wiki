@@ -18,7 +18,6 @@ Ein Glossar
 ## Öffentlicher Diskurs
 # Diskursanalyse
 ## Kritische Diskursanalyse 
-## Sozialwissenschaftliche Diskursanalyse 
 ## Wissenssoziologische Diskursanalyse
 # Diskursarena/ Diskursfeld 
 # Diskursfragment
