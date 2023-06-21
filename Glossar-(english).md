@@ -1,74 +1,78 @@
 Glossary
 
-# Annotation
-# Actor
-# Actor-Network-Theory
-# Blended Reading
-# Coding
-## Axial Coding
-## Open Coding
-## Selective Coding
-# Collocation Analysis
-# Coocurrence Analysis
-# Concordance Analysis
-# Corpus / Dossier
-# Crawling
-# Data
-# Dictionary Analysis
+# Basics
+## Actor
+## Blended Reading
+## Crawling
+## Data
+## Edges (Kanten)
+## Embeddings
+### Contextualized Embeddings
+## Empirical Study
+## Hermeneutics
+## Heuristics
+## Interpretations
+## Keyword Extraction
+## Mixed Method
+## Model
+## Named Entity Recognition
+## Nodes (Knoten)
+## Operationalization
+## Polysemy
+## Scraping
+## Shell / Kernel
+## Simulation
+## Synonym
+## Text Classification
+## Text Mining
+## Theoretical Sampling
+## Variable
+## Vector, Vector Space, Vector Representation
+## Visualization
 
-# DWTS
+
+# D-WISE Tool Suite
 ## Comment 
 ## Memo 
-## Code
+## Code / Coding
+### Axial Coding
+### Open Coding
+### Selective Coding
 ## Annotation
 
-# Discourse Analysis
-## Discourse
-### Interdiscourse
-### Special Discourse
-### Public Discourse
-## Fine Analysis
-## Structural Analysis
-## Critical Discourse Analysis
-## Sociology of Knowledge Approach to Discourse
-### Classications (SKAD)
-### Interpretative Patterns (SKAD)
-### Narrative Structures / Story Line (SKAD)
-### Phenomenal Structure (SKAD)
-## Discourse Fragment
-## Discourse Arena / Field
-## Dispositif (Apparatus)
-# Edges (Kanten)
-# Embeddings
-## Contextualized Embeddings
-# Empirical Study
-# Frequency Analysis
-# Hermeneutics
-# Heuristics
-# Interpretations
-# Keyword Extraction
-# Mixed Method
-# Model
-# Named Entity Recognition
-# Nodes (Knoten)
-# Operationalization
-# Polysemy
-# Qualitative Analysis
-## Abduction
-## Deduction
-## Induction
-# Quantitative Analysis
-# Scraping
-# Shell / Kernel
-# Simulation
-# Subjectification Analysis
-# Synonym
-# Text Classification
-# Text Mining
-# Theoretical Sampling
-# Topic Modelling / Cluster Analysis
-# Variable
-# Vector, Vector Space, Vector Representation
-# Visualization
-# Word Frequency Analysis
+# Analysis
+## Actor-Network-Theory
+## Collocation Analysis
+## Coocurrence Analysis
+## Concordance Analysis
+## Dictionary Analysis
+
+## Discourse Analysis
+## Corpus / Dossier
+### Discourse
+#### Interdiscourse
+#### Special Discourse
+#### Public Discourse
+### Discourse Fragment
+### Discourse Arena / Field
+### Dispositif (Apparatus)
+### Fine Analysis
+### Structural Analysis
+### Discourse Programs
+#### Critical Discourse Analysis
+#### Sociology of Knowledge Approach to Discourse
+##### Classications (SKAD)
+##### Interpretative Patterns (SKAD)
+##### Narrative Structures / Story Line (SKAD)
+##### Phenomenal Structure (SKAD)
+
+## Frequency Analysis
+## Qualitative Analysis
+### Abduction
+### Deduction
+### Induction
+## Quantitative Analysis
+## Subjectification Analysis
+## Topic Modelling / Cluster Analysis
+## Word Frequency Analysis
 
