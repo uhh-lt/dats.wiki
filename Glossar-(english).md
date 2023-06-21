@@ -48,7 +48,7 @@ Glossary
 ## Annotation
 
 # Analysis
-## Actor-Network-Theory
+## Actor-Network-Analysis
 ## Collocation Analysis
 ## Coocurrence Analysis
 ## Concordance Analysis
