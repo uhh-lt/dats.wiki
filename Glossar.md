@@ -1,8 +1,8 @@
 Ein Glossar
-
-# Annotation 
+ 
 # Akteur
 # Akteur-Netzwerk-Analyse
+# Annotation 
 # Blended Reading
 # Codieren/ Kodieren 
 ## offenes Codieren 
@@ -26,7 +26,6 @@ Ein Glossar
 ## Kritische Diskursanalyse 
 ## Wissenssoziologische Diskursanalyse
 # Dispositiv 
-# Theoretical Sampling 
 # Embeddings 
 ## kontextualisierte Embeddings
 # Empirie
@@ -62,8 +61,9 @@ Ein Glossar
 # Simulation
 # Subjektivierungsanalyse
 # Synonym 
+# Text Mining 
 # Textklassifikation
-# Text Mining
+# Theoretical Sampling 
 # Topic Modelle/ Clusteranalyse 
 # Variable 
 # Vektor, Vektorraum, Vektorrepräsentation 
