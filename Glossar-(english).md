@@ -8,14 +8,25 @@ Glossary
 ## Axial Coding
 ## Open Coding
 ## Selective Coding
+# Collocation Analysis
+# Co-Occurrence Analysis
+# Concordance Analysis
+# Corpus / Dossier
 # Crawling
 # Data
 # Dictionary Analysis
-# Discourse
-## Interdiscourse
-## Special Discourse
-## Public Discourse
+
+# DWTS
+## Comment 
+## Memo 
+## Code
+## Annotation
+
 # Discourse Analysis
+## Discourse
+### Interdiscourse
+### Special Discourse
+### Public Discourse
 ## Fine Analysis
 ## Structural Analysis
 ## Critical Discourse Analysis
@@ -27,6 +38,7 @@ Glossary
 ## Discourse Fragment
 ## Discourse Arena / Field
 ## Dispositif (Apparatus)
+# Edges (Kanten)
 # Embeddings
 ## Contextualized Embeddings
 # Empirical Study
@@ -34,21 +46,11 @@ Glossary
 # Hermeneutics
 # Heuristics
 # Interpretations
-# Edges (Kanten)
-# Nodes (Knoten)
-# Collocation Analysis
-# Co-Occurrence Analysis
-# Concordance Analysis
-# Corpus / Dossier
-# DWTS
-## Comment 
-## Memo 
-## Code
-## Annotation
-
+# Keyword Extraction
 # Mixed Method
 # Model
 # Named Entity Recognition
+# Nodes (Knoten)
 # Operationalization
 # Polysemy
 # Qualitative Analysis
@@ -56,7 +58,6 @@ Glossary
 ## Deduction
 ## Induction
 # Quantitative Analysis
-# Keyword Extraction
 # Scraping
 # Shell / Kernel
 # Simulation
