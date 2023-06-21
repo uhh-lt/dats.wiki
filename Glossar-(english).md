@@ -48,23 +48,23 @@ Glossary
 ## Dictionary Analysis
 
 ## Discourse Analysis
-## Corpus / Dossier
-### Discourse
-#### Interdiscourse
-#### Special Discourse
-#### Public Discourse
-### Discourse Fragment
-### Discourse Arena / Field
-### Dispositif (Apparatus)
-### Fine Analysis
-### Structural Analysis
-### Discourse Programs
-#### Critical Discourse Analysis
-#### Sociology of Knowledge Approach to Discourse
-##### Classications (SKAD)
-##### Interpretative Patterns (SKAD)
-##### Narrative Structures / Story Line (SKAD)
-##### Phenomenal Structure (SKAD)
+### Corpus / Dossier
+#### Discourse
+##### Interdiscourse
+##### Special Discourse
+##### Public Discourse
+#### Discourse Fragment
+#### Discourse Arena / Field
+#### Dispositif (Apparatus)
+#### Fine Analysis
+#### Structural Analysis
+#### Discourse Programs
+##### Critical Discourse Analysis
+##### Sociology of Knowledge Approach to Discourse
+###### Classications (SKAD)
+###### Interpretative Patterns (SKAD)
+###### Narrative Structures / Story Line (SKAD)
+###### Phenomenal Structure (SKAD)
 
 ## Frequency Analysis
 ## Qualitative Analysis
