@@ -1,72 +1,76 @@
 Ein Glossar
  
-# Akteur
-# Akteur-Netzwerk-Analyse
-# Annotation 
-# Blended Reading
-# Codieren/ Kodieren 
-## offenes Codieren 
-## axiales Codieren 
-## selektives Codieren 
-# Crawling 
-# Daten 
-# Deutungsmuster (WDA) 
-# Diktionärsanalyse 
-# Diskurs 
-## Interdiskurs
-## Spezialdirskurs 
-## Öffentlicher Diskurs
-# Diskursanalyse
-## Diskursarena/ Diskursfeld 
-## Diskursfragment
-## Diskursstrang 
-## Diskursposition 
-## Feinanalyse
-## Strukturanalyse
-## Kritische Diskursanalyse 
-## Wissenssoziologische Diskursanalyse
-# Dispositiv 
-# Embeddings 
-## kontextualisierte Embeddings
-# Empirie
-# Frequenzanalyse
-# Hermeneutik
-# Heuristik 
-# Hypothesen 
-# Interpretation 
-# Kanten 
-# Klassifikation (WDA) 
-# Knoten
-# Kollokationsanalyse
-# Kommentar 
-# Konkordanzanalyse 
-# Kookurrenzanalyse 
-# Korpus/ Dossier 
-# Memo 
-# Mixed Method 
-# Modell 
-# Named Entity Recognition 
-# Narrative Struktur/ Story line (WDA) 
-# Operationalisierung
-# Phänomenstruktur (WDA) 
-# Polysemie/ Polysemy 
-# Qualitative Analyse 
-## Abduktion 
-## Deduktion
-## Induktion 
-# Quantitative Analyse 
-# Schlüsselwortextraktion 
-# Scrapen/ Scrapping
-# Shell/Kernel 
-# Simulation
-# Subjektivierungsanalyse
-# Synonym 
-# Text Mining 
-# Textklassifikation
-# Theoretical Sampling 
-# Topic Modelle/ Clusteranalyse 
-# Variable 
-# Vektor, Vektorraum, Vektorrepräsentation 
-# Visualisierung
-# Wortfrequenzanalyse 
+# Grundbegriffe
+## Akteur 
+## Blended Reading 
+## Crawling 
+## Daten 
+## Embedding 
+### kontextualisiertes Embedding 
+## Empirie 
+## Hermeneutik 
+## Heuristik 
+## Interpretation 
+## Kanten 
+## Knoten 
+## Mixed Method 
+## Model 
+## Named Entity Recognition 
+## Polysemie/ Polysemy
+## Qualitative Analyse 
+### Abduktion 
+### Deduktion 
+### Induktion 
+## Quantitative Analyse 
+## Schlüsselwortextraktion 
+## Scrapen/ Scrapping 
+## Shell/ Kernel 
+## Simulation 
+## Text Mining 
+## Textklassifikation 
+## Theoretisches Sampling 
+## Variable 
+## Vektor, Vektorraum, Vektorrepräsentation 
+## Visualisierung 
+## Operationalisierung 
+
+# D-Wise-Tool-Suite 
+## Annotation 
+## Kodieren/ Codieren 
+### axiales Kodieren 
+### offenes Kodieren 
+### selektives Kodieren 
+## Kommentar 
+## Memo 
+
+# Analyse 
+## Akteur-Netzwerk-Analyse
+## Diktionärsanalyse 
+## Kollokationsanalyse 
+## Konkordanzanalyse 
+## Kookurenzanalyse 
+## Diskursanalyse 
+### Diskurs 
+#### Interdiskurs
+#### Spezialdiskurs 
+#### Öffentlicher Diskurs 
+### Diskursarena/ Diskursfeld 
+### Diskursfragment 
+### Diskursverfahren 
+#### Kritische Diskursanalyse 
+#### Wissenssoziologische Diskursanalyse 
+##### Deutungsmuster 
+##### Klassifikation 
+##### Narrative Strukturen/ story line 
+##### Phänomenstruktur 
+### Dispositiv (Apparatus) 
+### Feinanalyse 
+### Korpus/ Dossier 
+### Strukturanalyse 
+## Subjektivierungsanalyse 
+## Topic Modell/ Clusteranalyse 
+## Wortfrequenzanalyse/ Frequenzanalyse 
+
+
+
 
