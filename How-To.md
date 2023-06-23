@@ -20,11 +20,26 @@ a) Upload files: Click the 'Choose Files' button. This will open the file explor
 b) Import websites: Click the 'Import URLs' button. A Dialog is opened and asks you to input valid URLs of websites, one per line. Click the 'Start Crawler Job!' button to start the import process. Optionally, you can navigate to the 'Crawlers' tab and inspect the status of your recently created crawling job. Depending on the number of URLs, this process may take a while. After downloading all websites, the import process is started automatically.
 5. Wait. The import process will take a while as your data is processed and analyzed by our pipeline. The current import status is indicated by the blue progress bar. You can find more information about the technical details of the pre-processing pipeline here.
 
-# How to hide codes (and respective annotations) project-wide
+# How to hide annotations project-wide
+The D-WISE Tool Suite allows you to hide all annotations of a specific code. By hiding codes, you will not be able to see annotated text passages of the hidden codes. It offers two ways to do it.
+
+In the project settings:
 1. Navigate to the project overview. Therefore, in the top bar, left to the 'DWTS' lettering, click on the burger menu icon. The navigation drawer opens on the left. Click the first item called 'Projects'. You are redirected to the project overview.
 2. Find your project and click on the pencil icon in the bottom right. You are redirected to the project settings screen.
 3. Click on the 'Codes' tab. This brings you to the code overview.
-4. Click the 'Eye' Icon next to the code you want to hide / disable. Clicking on a root code, will also toggle the visibility of all child codes.
+4. Click the 'Eye' Icon next to the code you want to hide. Clicking on a code, will also toggle the visibility of all child codes. As a result, you will not be able to see annotated text passages of the hidden codes.
+
+In the annotator view:
+1. Open the annotator. Therefore, click on 'Annotation' in the bottom navigation bar.
+2. Find the Code Explorer on the right side of the annotation view. 
+3. Click the 'Eye' Icon next to the code you want to hide. Clicking on a code, will also toggle the visibility of all child codes.
+
+# How to disable codes & corresponding annotations project-wide
+The D-WISE Tool Suite allows you to disable a code and all its annotations. By disabling a code project wide, you will not be able to see, select and annotate with that code, nor will you be able to see annotated text passages of the disabled code.
+1. Navigate to the project overview. Therefore, in the top bar, left to the 'DWTS' lettering, click on the burger menu icon. The navigation drawer opens on the left. Click the first item called 'Projects'. You are redirected to the project overview.
+2. Find your project and click on the pencil icon in the bottom right. You are redirected to the project settings screen.
+3. Click on the 'Codes' tab. This brings you to the code overview.
+4. Click the 'Toggle' Icon next to the code you want to disable. Clicking on a code, will also disable all child codes.
 
 # How to add users to your project
 1. Navigate to the project overview. Therefore, in the top bar, left to the 'DWTS' lettering, click on the burger menu icon. The navigation drawer opens on the left. Click the first item called 'Projects'. You are redirected to the project overview.
