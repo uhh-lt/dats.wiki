@@ -4,6 +4,10 @@ _This guide introduces you to the D-WISE Tool Suite and how to use its functiona
 # DWISE TOOL SUITE USER GUIDE
 for Guiding the Workflow in DWISE Tool Suite
 
+## Project Overview
+This is the overview of all the projects you are part of. In this view, you can open a project to start working, create new projects or edit settings of your projects.
+For detailed instructions, please also see [How to create a new project](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-create-a-new-project).
+
 ## Project Description
 * [DWISE: www.dwise.uni-hamburg.de](https://www.dwise.uni-hamburg.de/)
 
