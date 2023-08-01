@@ -20,6 +20,14 @@ For detailed instructions, please also see:
 * [How to add users to your project](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-add-users-to-your-project)
 * [How to delete your project](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-delete-your-project)
 
+## Search
+This is a feature-rich view that allows you to do plenty of things, but its main purpose is to find interesting documents in your dataset, skim documents and categorize them by applying tags. 
+
+This view follows a filter paradigm: Almost every action will add an additional filter which reduces the found documents. The size of the current result set is displayed in the top right. There are multiple ways to filter documents: use the search bar at the top to filter by your own phrases; click on a tag of a document or in the list on the left side of the screen; click on any statistic in the bottom left of the screen.
+
+For detailed instructions, please also see:
+* [How to search & filter documents](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-search--filter-documents)
+* [How to tag documents](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-tag-documents)
 
 ## Project Description
 * [DWISE: www.dwise.uni-hamburg.de](https://www.dwise.uni-hamburg.de/)
