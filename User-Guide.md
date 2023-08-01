@@ -7,7 +7,8 @@ for Guiding the Workflow in DWISE Tool Suite
 ## Project Overview
 This is the overview of all the projects you are part of. In this view, you can open a project to start working, create new projects or edit settings of your projects.
 
-For detailed instructions, please also see [How to create a new project](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-create-a-new-project).
+For detailed instructions, please also see:
+* [How to create a new project](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-create-a-new-project).
 
 ## Project Settings
 This is a complex view that allows you to modify your project in many ways. You can edit project details like name and description; import, upload and manage documents; add and remove users to your project to work collaboratively; and manage the codes and tags of your project. This view also allows you to delete your project.
