@@ -28,6 +28,8 @@ This view follows a filter paradigm: Almost every action will add an additional 
 For detailed instructions, please also see:
 * [How to search & filter documents](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-search--filter-documents)
 * [How to tag documents](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-tag-documents)
+* [How to add metadata to a document](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-add-metadata-to-a-document)
+* [How to delete metadata from a document](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-delete-metadata-from-a-document)
 
 ## Annotation
 This is a feature-rich view that allows you to annotate documents. Its main purpose is to do an in-depth, qualitative analysis of your documents of interest. The view is split into three parts: Document Explorer, Annotator that shows your document in annotation mode and Code Explorer (from left to right). Use the Document Explorer to find the document you want to annotate by its tags. You can create, edit and delete codes in the Code Explorer. Finally, you can mark interesting data in the annotation view by dragging your mouse.
