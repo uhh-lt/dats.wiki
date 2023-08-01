@@ -29,6 +29,18 @@ For detailed instructions, please also see:
 * [How to search & filter documents](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-search--filter-documents)
 * [How to tag documents](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-tag-documents)
 
+## Annotation
+This is a feature-rich view that allows you to annotate documents. Its main purpose is to do an in-depth, qualitative analysis of your documents of interest. The view is split into three parts: Document Explorer, Annotator that shows your document in annotation mode and Code Explorer (from left to right). Use the Document Explorer to find the document you want to annotate by its tags. You can create, edit and delete codes in the Code Explorer. Finally, you can mark interesting data in the annotation view by dragging your mouse.
+
+For detailed instructions, please also see:
+* [How to annotate documents](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-annotate-documents)
+
+### Document Explorer
+
+### Annotator
+
+### Code Explorer
+
 ## Project Description
 * [DWISE: www.dwise.uni-hamburg.de](https://www.dwise.uni-hamburg.de/)
 
