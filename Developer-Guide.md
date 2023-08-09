@@ -4,6 +4,19 @@ Here you can find a collection of guides on how to collaborate to the D-WISE Too
 
 The DWTS is developed as a client-server application and gets deployed via docker-compose. Since backend and frontend development is very different, this guide is further separated.
 
+# Versioning
+We use Semantic Versioning as explained below:
+
+> Given a version number MAJOR.MINOR.PATCH, increment the:
+
+> MAJOR version when you make incompatible API changes
+> MINOR version when you add functionality in a backward compatible manner
+> PATCH version when you make backward compatible bug fixes
+> Additional labels for pre-release and build metadata are available as extensions to the MAJOR.MINOR.PATCH format.
+
+
+For reference, see [https://semver.org/](https://semver.org/).
+
 # Backend Guide
 
 ## Intro and Structure
