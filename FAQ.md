@@ -12,6 +12,15 @@ The DWTS is created for qualitative discourse analysis with a hermeneutical focu
 
 The D-WISE Tool Suite is a project at University Hamburg financed by the BMBF and created as open source prototypical work environment.
 
+### How do I use DWTS?
+We have several pages for guiding user through DWTS. For detailed walk throughs, feel free to check out our 'User Guide':
+* https://github.com/uhh-lt/dwts/wiki/User-Guide;
+and for specific working steps our 'How To':
+* https://github.com/uhh-lt/dwts/wiki/How-To
+
+If you want to know more about the machine learning models we use, please check out: 
+* https://github.com/uhh-lt/dwts/wiki/Machine-Learning-Models
+
 ### What languages are supported in DWTS?
 
 For now, annotations in english, german and italian are supported by DWTS.
