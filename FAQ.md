@@ -11,7 +11,13 @@ For now, annotations in english, german and italian are supported by DWTS.
 
 ## How to cite DWTS?
 
+## For what media formats is DWTS suitable?
 
+DWTS is created as a tool to support multimodal data analysis, including text, images, audio, and video. You can analyze the following data formats:
+* .txt
+* .html
+* .jpg
+* ...
 
 # Getting Started
 
@@ -36,6 +42,12 @@ For getting in touch or technical support, feel free to contact dwise@uni-hambur
 For resetting your password, please contact dwise@uni-hamburg.de.
 
 # Data in DWTS
+
+## How can I import my data?
+
+## How can I export my data?
+
+## Can I save my data offline?
 
 ## What about Data Security in D-WISE?
 
