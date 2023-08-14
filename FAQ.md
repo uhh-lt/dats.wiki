@@ -9,6 +9,10 @@ The D-WISE Tool Suite is a project at University Hamburg financed by the BMBF an
 
 For now, annotations in english, german and italian are supported by DWTS.
 
+## How to cite DWTS?
+
+
+
 # Getting Started
 
 ## Is it possible to download DWTS or use it offline?
@@ -44,4 +48,8 @@ For resetting your password, please contact dwise@uni-hamburg.de.
 ## Is private or sensitive data safe in DWTS?
 
 ## Is there a limit for the size of data import?
+
+# Bugs and Errors in DWTS
+
+## What does the bug report 'Error' mean?
 
