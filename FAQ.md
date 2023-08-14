@@ -1,14 +1,25 @@
-_Frequently Asked Questions when working with the DWTS_
+_Frequently Asked Questions when working with the D-WISE Tool Suite (DWTS)_
 
+# Basics
 ## Is DWTS free and open source?
 
-The D-WISE Tool Suite is financed by the BMBF
+The D-WISE Tool Suite is a project at University Hamburg financed by the BMBF and created as open source prototypical work environment.
+
+## What languages are supported in DWTS?
+
+For now, annotations in english, german and italian are supported by DWTS.
+
+# Getting Started
+
+## Is it possible to download DWTS or use it offline?
+
+DWTS is a browser-based software - for now, you cannot download DTWS and use it offline.
 
 ## Which devices are working with DTWS?
 
-The interface won't be displayed in an ideal way on tablets.
+DWTS works best in bigger screens on computers and laptops. The interface won't be displayed in an ideal way on tablets.
 
-## Is there a User Limit for collaborative projects?
+## Is there a user limit for collaborative projects?
 
 No, there is no user limit for collaborative research projects in DWTS.
 
@@ -18,6 +29,19 @@ For getting in touch or technical support, feel free to contact dwise@uni-hambur
 
 ## How do I reset my Password?
 
-For resetting your password, please contact dwise@uni-hamburg.de
+For resetting your password, please contact dwise@uni-hamburg.de.
+
+# Data in DWTS
+
+## What about Data Security in D-WISE?
+
+## Where is my Data saved?
+
+## Is my Data secure?
+
+## Can anyone see my data?
+
+## Is private or sensitive data safe in DWTS?
 
 ## Is there a limit for the size of data import?
+
