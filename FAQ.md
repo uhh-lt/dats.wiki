@@ -36,6 +36,7 @@ DWTS is created as a tool to support multimodal data analysis, including text, i
 * ...
 
 ### For what kind of discourse analytical programs is DWTS suitable?
+
 DWTS is designed for the Sociology of Knowledge Approach to Discourse, focusing hermeneutical oriented projects
 
 # Getting Started
@@ -43,6 +44,11 @@ DWTS is designed for the Sociology of Knowledge Approach to Discourse, focusing 
 ### Is it possible to download DWTS or use it offline?
 
 DWTS is a browser-based software - for now, you cannot download DTWS and use it offline.
+
+### What definitions and terminologies does DWTS follow?
+
+For a glossary of the terminologies and definitions used in DWTS, please see:
+* https://github.com/uhh-lt/dwts/wiki/Glossar-%E2%80%90-en
 
 ### Which devices are working with DTWS?
 
