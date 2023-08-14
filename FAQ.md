@@ -69,5 +69,14 @@ For resetting your password, please contact dwise@uni-hamburg.de.
 
 ## Why does the DWTS is working slowly right now?
 
-You can try restart your computer, your browser, or cleaning your browser cache or contact dwise@uni-hamburg.de
+You can try restart your computer, your browser, or cleaning your browser cache or contact dwise@uni-hamburg.de.
 
+# Account
+
+## How long will my account and my data be saved on the D-WISE servers? Will my data be deleted after a while?
+
+## How can I delete my account?
+
+Please contact dwise@uni-hamburg.de for deleting your account.
+
+## Can I change my profile information and account details, like my e-Mail address?
