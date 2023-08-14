@@ -41,6 +41,12 @@ For getting in touch or technical support, feel free to contact dwise@uni-hambur
 
 For resetting your password, please contact dwise@uni-hamburg.de.
 
+# Collaboration
+
+## How do I add members to my project? 
+
+## What roles and permissions can be assigned?
+
 # Data in DWTS
 
 ## How can I import my data?
