@@ -15,3 +15,7 @@ No, there is no user limit for collaborative research projects in DWTS.
 ## Where can I get technical support?
 
 For getting in touch or technical support, feel free to contact dwise@uni-hamburg.de
+
+## How do I reset my Password?
+
+For resetting your password, please contact dwise@uni-hamburg.de
