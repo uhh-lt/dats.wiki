@@ -110,6 +110,11 @@ Please contact dwise@uni-hamburg.de for deleting your account.
 
 ### Is the uploadable file size or the number of users that can work collaboratively limited?
 
+### What extensions or utility tools can I use?
+
+For more information on utility tools being useful as extensions for DWTs, please see our Github Page on 'Utility Tools':
+* https://github.com/uhh-lt/dwts/wiki/Utility-tools
+
 # Problems, Bugs, and Errors in DWTS
 
 ### Where can I get technical support?
