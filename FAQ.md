@@ -19,6 +19,9 @@ DWTS is created as a tool to support multimodal data analysis, including text, i
 * .jpg
 * ...
 
+## For what kind of discourse analytical programs is DWTS suitable?
+DWTS is designed for the Sociology of Knowledge Approach to Discourse, focusing hermeneutical oriented projects
+
 # Getting Started
 
 ## Is it possible to download DWTS or use it offline?
@@ -35,11 +38,29 @@ No, there is no user limit for collaborative research projects in DWTS.
 
 ## Where can I get technical support?
 
-For getting in touch or technical support, feel free to contact dwise@uni-hamburg.de
+For getting in touch or technical support, feel free to contact dwise@uni-hamburg.de or check out the DWTS user guide at github: https://github.com/uhh-lt/dwts/wiki/userguide
 
 ## How do I reset my Password?
 
 For resetting your password, please contact dwise@uni-hamburg.de.
+
+# Account
+
+## How long will my account and my data be saved on the D-WISE servers? Will my data be deleted after a while?
+
+## How can I delete my account?
+
+Please contact dwise@uni-hamburg.de for deleting your account.
+
+## Can I change my profile information and account details, like my e-Mail address?
+
+Project
+
+## Do I have to save my project manually? Will it be automatically saved?
+
+## Is my project saved, when I close my browser?
+
+## How many projects can I create? 
 
 # Collaboration
 
@@ -47,13 +68,7 @@ For resetting your password, please contact dwise@uni-hamburg.de.
 
 ## What roles and permissions can be assigned?
 
-# Data in DWTS
-
-## How can I import my data?
-
-## How can I export my data?
-
-## Can I save my data offline?
+# Data Security in DWTS
 
 ## What about Data Security in D-WISE?
 
@@ -65,24 +80,28 @@ For resetting your password, please contact dwise@uni-hamburg.de.
 
 ## Is private or sensitive data safe in DWTS?
 
+# Data Import and Export in DWTS
+
+# Data in DWTS
+
+## How can I import my data?
+
+## How can I export my data?
+
+## Can I save my data offline?
+
 ## Is there a limit for the size of data import?
 
 ## Is the uploadable file size or the number of users that can work collaboratively limited?
 
-# Bugs and Errors in DWTS
+# Problems, Bugs, and Errors in DWTS
+
+## Where can I get technical support?
+
+For getting in touch or technical support, feel free to contact dwise@uni-hamburg.de or check out the DWTS user guide at github: https://github.com/uhh-lt/dwts/wiki/userguide
 
 ## What does the bug report 'Error' mean?
 
 ## Why does the DWTS is working slowly right now?
 
 You can try restart your computer, your browser, or cleaning your browser cache or contact dwise@uni-hamburg.de.
-
-# Account
-
-## How long will my account and my data be saved on the D-WISE servers? Will my data be deleted after a while?
-
-## How can I delete my account?
-
-Please contact dwise@uni-hamburg.de for deleting your account.
-
-## Can I change my profile information and account details, like my e-Mail address?
