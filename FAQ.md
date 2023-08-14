@@ -49,7 +49,13 @@ For resetting your password, please contact dwise@uni-hamburg.de.
 
 ## Is there a limit for the size of data import?
 
+## Is the uploadable file size or the number of users that can work collaboratively limited?
+
 # Bugs and Errors in DWTS
 
 ## What does the bug report 'Error' mean?
+
+## Why does the DWTS is working slowly right now?
+
+You can try restart your computer, your browser, or cleaning your browser cache or contact dwise@uni-hamburg.de
 
