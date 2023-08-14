@@ -1,13 +1,13 @@
 _Frequently Asked Questions when working with the DWTS_
 
-# Is DWTS free and open source?
+## Is DWTS free and open source?
 
 The D-WISE Tool Suite is financed by the BMBF
 
-# Which devices are working with DTWS?
+## Which devices are working with DTWS?
 
 The interface won't be displayed in an ideal way on tablets.
 
-# Is there a User Limit for collaborative projects?
+## Is there a User Limit for collaborative projects?
 
-No, there is no user limit.
+No, there is no user limit for collaborative research projects in DWTS.
