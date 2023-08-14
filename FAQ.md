@@ -1,7 +1,14 @@
 _Frequently Asked Questions when working with the D-WISE Tool Suite (DWTS)_
 
 # Basics
-## Is DWTS free and open source?
+
+### Who is D-WISE?
+The D-WISE project is a research project at the University of Hamburg. For more information, please visit: www.dwise.uni-hamburg.de.
+
+### What is the DWTS designed for?
+The DWTS is created for qualitative discourse analysis with a hermeneutical focus.
+
+### Is DWTS free and open source?
 
 The D-WISE Tool Suite is a project at University Hamburg financed by the BMBF and created as open source prototypical work environment.
 
@@ -36,9 +43,9 @@ DWTS works best in bigger screens on computers and laptops. The interface won't 
 
 No, there is no user limit for collaborative research projects in DWTS.
 
-## Where can I get technical support?
+## Where can I get in touch with D-WISE and the DWTS-Team?
 
-For getting in touch or technical support, feel free to contact dwise@uni-hamburg.de or check out the DWTS user guide at github: https://github.com/uhh-lt/dwts/wiki/userguide
+For getting in touch, feel free to contact dwise@uni-hamburg.de.
 
 ## How do I reset my Password?
 
@@ -54,7 +61,7 @@ Please contact dwise@uni-hamburg.de for deleting your account.
 
 ## Can I change my profile information and account details, like my e-Mail address?
 
-Project
+# Project
 
 ## Do I have to save my project manually? Will it be automatically saved?
 
