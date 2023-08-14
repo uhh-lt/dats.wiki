@@ -11,3 +11,7 @@ The interface won't be displayed in an ideal way on tablets.
 ## Is there a User Limit for collaborative projects?
 
 No, there is no user limit for collaborative research projects in DWTS.
+
+## Where can I get technical support?
+
+For getting in touch or technical support, feel free to contact dwise@uni-hamburg.de
