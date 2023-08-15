@@ -62,7 +62,10 @@ DWISE-Tool Suite is a web application designed for qualitative research of digit
 
 Depending on the methodological setting and theoretical approaches, different perspectives on certain phenomena can be adopted in the Tool Suite. The multimodal, (semi-)automated but also collaborative research opens the way for new questions. The first step in defining the research question is to create a project profile. Here you have the option to specify your research question in the project description as well as the chosen method(s) and material types. Nevertheless, the Tool Suite doesn't require a linear research process and the research question can be readjusted at any time throughout the review and analysis of the material. 
 
-* Material Source Detection (Digital/Analog)
+#### Material Source Detection (Digital/Analog)
+
+With the research question comes also the search for the appropriate material. 
+
 * Data Crawling
 * Data Import
 * Data Pre-Processing
