@@ -64,7 +64,7 @@ Depending on the methodological setting and theoretical approaches, different pe
 
 #### Material Source Detection (Digital/Analog)
 
-With the research question comes also the search for the appropriate material. 
+With the research question comes also the detection of the material. Part of the source material can be analog as well as digital data. Thus, own files, websites and digital audio or video files can be integrated into the data corpus. However, since the Tool Suite is a web-based application, care must be taken with sensitive data (transcripts, etc.). 
 
 * Data Crawling
 * Data Import
