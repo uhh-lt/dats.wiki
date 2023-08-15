@@ -55,7 +55,7 @@ For detailed instructions, please also see:
 
 #### Getting Started
 
-DWISE-Tool Suite is a web application designed for qualitative research of digital discourse analysis. To deal with the multimodality and plurality of digital data, it enables work with different format such as text, audio and video as well as research with large data sets. It provides a working environment for data collection, analysis and interpretation. The Tool Suite bridges the gap between digital and manual approaches to discourse analysis and users can shift between digital automated operations and manual digital work. It is a project-centered tool that can also be used collaboratively. Especially since the Tool Suite wants to allow a comprehensible and transparent research process. 
+DWISE-Tool Suite is a web application designed for qualitative research of digital discourse analysis. To deal with the multimodality and plurality of digital data, it enables work with different format such as text, audio and video as well as research with large data sets. The platform of the Tool Suite provides a working environment for data collection, analysis and interpretation. By enabling users shifting between digital automated functions and manual digital work, the Tool Suite bridges the gap between digital and manual approaches of discourse analysis. It is a project-centered tool that can also be used collaboratively. Especially since the Tool Suite wants to allow a comprehensible and transparent research process. 
 
 
 #### Research Question Definition
