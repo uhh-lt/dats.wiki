@@ -86,9 +86,9 @@ DWTS is a browser-based software - for now, you cannot download DTWS and use it 
 For a glossary of the terminologies and definitions used in DWTS, please see:
 * https://github.com/uhh-lt/dwts/wiki/Glossar-%E2%80%90-en
 
-### Which devices are working with DTWS?
+### Which devices are working with DWTS?
 
-DWTS works best in bigger screens on computers and laptops. The interface won't be displayed in an ideal way on tablets.
+DWTS works best with large displays (1920x1080) on computers and laptops. The interface won't be displayed in an ideal way on tablets. Please use the Chrome browser. 
 
 ### Is there a user limit for collaborative projects?
 
@@ -98,60 +98,62 @@ No, there is no user limit for collaborative research projects in DWTS.
 
 For getting in touch, feel free to contact dwise@uni-hamburg.de.
 
-### How do I reset my Password?
-
-For resetting your password, please contact dwise@uni-hamburg.de.
-
 # Account
 
 ### How long will my account and my data be saved on the D-WISE servers? Will my data be deleted after a while?
 
 ### How can I delete my account?
 
-Please contact dwise@uni-hamburg.de for deleting your account.
+Please contact dwise@uni-hamburg.de for deleting your account. This is not an automatic procedure and may take some time. Please note that all your content (e.g. memos, codes, annotations, tags etc.) will be deleted for you and your collaborators.
+
+### How do I reset my Password?
+
+For resetting your password, please contact dwise@uni-hamburg.de. This is not an automatic procedure and may take some time.
 
 ### Can I change my profile information and account details, like my e-Mail address?
+
+Yes you can change your E-Mail address, see (LINK).
 
 # Project
 
 ### Do I have to save my project manually? Will it be automatically saved?
-Currently, your project is safe on the dwise-Servers. Nonetheles, we recommend to save all your data manually and to backup your research.
+Currently, your project is safe on the DWISE-Servers. It will be saved automatically. Nonetheless, we recommend to keep a copy of all your raw files on your own device.
 
 ### Is my project saved, when I close my browser?
+Yes, your project is saved automatically as soon as you make any changes.
 
 ### How many projects can I create? 
+You can create an infinite number of projects.
 
 # Collaboration
 
 ### How do I add members to my project? 
 
+Please see [How to add users to your project](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-add-users-to-your-project).
+
 ### What roles and permissions can be assigned?
+
+Currently, it is not (yet) possible to assign roles or permissions to individual user. Every user has the same permissions.
 
 # Data Security in DWTS
 
-### What about Data Security in D-WISE?
-
-### Where is my Data saved?
-
-### Is my Data secure?
-
-### Can anyone see my data?
-
-### Is private or sensitive data safe in DWTS?
+All data is not strictly password protected nor encrypted. Further, it is uploaded and stored on our D-WISE Servers.
+Since we cannot guarantee full privacy of your data, we currently recommend to only upload anonymised and or non-sensible data.
 
 # Data Import and Export in DWTS
 
-# Data in DWTS
+### Can I import my data?
 
-### How can I import my data?
+You can upload your own data. Please see this guide: [How to import / upload documents to a project](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-import--upload-documents-to-a-project)
+However, it is currently not (yet) supported to import the previously exported data.
 
-### How can I export my data?
+### Can I export my data?
 
-### Can I save my data offline?
+You can export all data of the project. Please see this guide (LINK)
 
 ### Is there a limit for the size of data import?
 
-### Is the uploadable file size or the number of users that can work collaboratively limited?
+Yes, the maximum allowed file size is 100MB.
 
 ### What extensions or utility tools can I use?
 
@@ -164,8 +166,12 @@ For more information on utility tools being useful as extensions for DWTs, pleas
 
 For getting in touch or technical support, feel free to contact dwise@uni-hamburg.de or check out the DWTS user guide at github: https://github.com/uhh-lt/dwts/wiki/userguide
 
+### How can I give feedback or report a bug?
+
+Please use the feedback button in the bottom left to submit feedback to us.
+
 ### What does the bug report 'Error' mean?
 
-### Why does the DWTS is working slowly right now?
+### Why is the DWTS slow right now?
 
-You can try restart your computer, your browser, or cleaning your browser cache or contact dwise@uni-hamburg.de.
+You can try to restart your computer, your browser, or clean your browser cache or contact dwise@uni-hamburg.de.
