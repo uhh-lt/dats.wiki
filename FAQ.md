@@ -79,6 +79,7 @@ Please contact dwise@uni-hamburg.de for deleting your account.
 # Project
 
 ### Do I have to save my project manually? Will it be automatically saved?
+Currently, your project is safe on the dwise-Servers. Nonetheles, we recommend to save all your data manually and to backup your research.
 
 ### Is my project saved, when I close my browser?
 
