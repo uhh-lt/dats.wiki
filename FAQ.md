@@ -102,6 +102,8 @@ For getting in touch, feel free to contact dwise@uni-hamburg.de.
 
 ### How long will my account and my data be saved on the D-WISE servers? Will my data be deleted after a while?
 
+At this moment, the project is temporarily funded. We can not give an exact timeframe how long we can provide server capacities. In that case we will inform any user beforehand, to download and protect their research data. 
+
 ### How can I delete my account?
 
 Please contact dwise@uni-hamburg.de for deleting your account. This is not an automatic procedure and may take some time. Please note that all your content (e.g. memos, codes, annotations, tags etc.) will be deleted for you and your collaborators.
