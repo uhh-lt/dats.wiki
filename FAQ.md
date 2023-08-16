@@ -79,7 +79,7 @@ DWTS is designed for the Sociology of Knowledge Approach to Discourse, focusing 
 
 ### Is it possible to download DWTS or use it offline?
 
-DWTS is a browser-based software - for now, you cannot download DTWS and use it offline.
+DWTS is a browser-based software - for now, you cannot download DTWS and use it offline. Try it [here](https://dwts.ltdemos.informatik.uni-hamburg.de/).
 
 ### What definitions and terminologies does DWTS follow?
 
