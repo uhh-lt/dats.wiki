@@ -30,10 +30,25 @@ For now, annotations in english, german and italian are supported by DWTS.
 ### For what media formats is DWTS suitable?
 
 DWTS is created as a tool to support multimodal data analysis, including text, images, audio, and video. You can analyze the following data formats:
-* .txt
-* .html
-* .jpg
-* ...
+
+- **Text**
+   - .txt
+   - .html (this also includes mixed HTML documents with images or video)
+   - .pdf
+   - .doc and .docx
+   - .odt
+- **Image**
+   - .jpg and .jpeg
+   - .png
+- **Audio**
+   - .mpg and .mpeg
+   - .ogg
+   - .wav
+- **Video**
+   - .mp4
+   - .webm
+   - .m4v
+
 
 ### For what kind of discourse analytical programs is DWTS suitable?
 
