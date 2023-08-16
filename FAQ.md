@@ -172,8 +172,6 @@ For getting in touch or technical support, feel free to contact dwise@uni-hambur
 
 Please use the feedback button in the bottom left to submit feedback to us.
 
-### What does the bug report 'Error' mean?
-
 ### Why is the DWTS slow right now?
 
 You can try to restart your computer, your browser, or clean your browser cache or contact dwise@uni-hamburg.de.
