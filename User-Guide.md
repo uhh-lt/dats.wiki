@@ -45,6 +45,8 @@ For detailed instructions, please also see:
 
 ## Whiteboard
 
+## Logbook
+
 ## Project Description
 * [DWISE: www.dwise.uni-hamburg.de](https://www.dwise.uni-hamburg.de/)
 
