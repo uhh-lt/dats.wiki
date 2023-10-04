@@ -47,6 +47,22 @@ For detailed instructions, please also see:
 
 ## Logbook
 
+## Autologbook
+
+## Analysis
+### Frequency Analysis
+### Code Graph
+### Timeline Analysis
+### Table
+
+## Settings
+
+## Export
+
+## User profile
+
+## Feedback
+
 ## Project Description
 * [DWISE: www.dwise.uni-hamburg.de](https://www.dwise.uni-hamburg.de/)
 
