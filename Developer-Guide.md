@@ -1,8 +1,15 @@
 # Intro
 
-Here you can find a collection of guides on how to collaborate to the D-WISE Tool Suite (DWTS) as a developer.
+Here you can find a guide on how to contribute to the D-WISE Tool Suite (DWTS) as a developer.
 
-The DWTS is developed as a client-server application and gets deployed via docker-compose. Since backend and frontend development is very different, this guide is further separated.
+The DWTS is developed as a client-server application and gets deployed via docker-compose. Since backend and frontend development is very different, this guide is split in two.
+
+The setup described here uses docker compose to run auxiliary software like PostgreSQL, Redis etc., while running the backend and/or frontend outside of docker in a more traditional development environment.
+
+# Preparations
+
+1. Clone this repository `git clone https://github.com/uhh-lt/dwts.git`
+1. Install docker
 
 # Backend Guide
 
@@ -19,15 +26,35 @@ The backend is written in Python and is organized in directories each responsibl
 ## Development Setup
 
 ### Requirements
-* Linux machine with Nvidia GPU
+* Linux machine, optionally with an Nvidia GPU
 * Docker
 * Conda
 
 ### Step-by-step instructions
-1. Clone this repository `git clone https://github.com/uhh-lt/dwts.git`
-2. Install dependencies with conda `conda env create -f backend/environment.yml`
-3. Configure and start the docker containers. In the `docker` directory, you will find a `.env` file to configure various settings. Please note `DWISE_BACKEND_CONFIG`, which links to `backend/src/configs/default.yaml` per default. There, you can make additional adjustments like specifying whether certain services should run on CPU (cpu) or GPU (cuda). Next, run the script `./setup-folders.sh` to automatically create directories for storing and caching ML models as well as uploaded documents. Finally, run `docker compose -f docker-compose-dev.yml up -d` to start all docker containers. Use `docker compose -f docker-compose-dev.yml ps` to check that all containers are running.
-4. Configure and start the backend API. In `backend/.env` you can configure various settings. Match them with the settings of `docker/.env`, so that the backend API can successfully connect to the containers (PostgreSQL DB, Elasticsearch, ...). Please note `DWISE_BACKEND_CONFIG`, which links to `backend/src/configs/default_localhost_dev.yaml` per default, where you can make additional adjustments. Finally, run `python main.py` to start the FastAPI backend. The following config (launch.json) is recommended to use with VSCODE:
+
+First, set up the services running inside docker containers:
+
+1. Configure the docker containers. In the `docker` directory, you will find a `.env` file to configure various settings:
+    1. Change `UID` and `GID` to match user and group id of your current user. This will prevent permission problems with volumes mapping files into the container.
+    1. Change `COMPOSE_PROJECT_NAME` to prevent collisions with other docker compose projects running on the same machine.
+    1. Change all values ending in `_EXPOSED` to configure the various ports your services will be available on, taking care to prevent conflicts with other services running on your machine. We will configure the backend later to access these ports.
+1. In `backend/src/app/preprocessing/ray_model_worker/config.yaml`, you can configure the AI model worker, like specifying whether certain services should run on CPU (`cpu`) or GPU (`cuda`). 
+1. Run the script `docker/setup-folders.sh` to automatically create directories for storing and caching ML models as well as uploaded documents. 
+1. Copy `docker-compose.yml` to a `docker-compose-dev.yml` file and comment out the `dwts-backend-api` container. We won't need it because we will start the backend api ourselves, outside of docker. If you want to run the frontend outside of a container as well (covered later in this document), comment out the `dwts-frontend` container as well.
+1. Run `docker compose -f docker-compose-dev.yml up -d` to start all docker containers. Use `docker compose -f docker-compose-dev.yml ps` to check that all containers are running. On the first start, this will take quite a while, as the container will download some large AI models.
+
+Then, set up the python backend API:
+1. Set up the mamba dependency resolver to speed up dependency installation:
+
+        conda install -n base conda-libmamba-solver
+        conda config --set solver libmamba
+
+1. Install dependencies with conda `conda env create -f backend/environment.yml`.
+1. Activate the conda environment you created in the previous step: `conda activate <your_env_name>`
+1. Tell the backend how to reach the various services running in docker. In `backend/.env`, set  `localhost` for the `_HOST` settings of Redis, ElasticSearch etc. Set the `_PORT` settings to match the `_EXPOSED` ports from before in `docker/.env`.
+1. Load the backend configuration into your shell using `set -o allexport; source backend/.env; set +o allexport`.
+1. The backend configuration is located in `backend/src/configs/default_localhost_dev.yaml` by default. Change the `repo.root_directory` string to point to the `docker/backend_repo` folder inside your repository.
+1. In the `backend/src` folder, run `python main.py` to start the FastAPI backend. The following config (launch.json) is recommended to use with VSCODE:
 ```
 {
   "version": "0.2.0",
@@ -51,14 +78,16 @@ The backend is written in Python and is organized in directories each responsibl
 ```
 
 
-## Docker (Containerization)
+## Building for Production With Docker
+This section describes deploying the backend API to production.
+
 One container is built for the backend API and all celery workers as they share the same dependencies.
 The startup command (entrypoint) decides if the container is serving the API or running as a worker.
 The different entrypoints can be found at `backend/src/*_entrypoint.sh`, where every script corresponds to exactly one worker type.
 The backend source code is copied into the container, so are the config files in `backend/src/configs`, which can be altered to configure various settings.
 
 1. Build docker container: `docker build -f Dockerfile -t uhhlt/dwts_backend:debian_dev_latest .`
-2. (optional) Push docker container: `docker push uhhlt/dwts_backend:debian_dev_latest`
+1. (optional) Push docker container: `docker push uhhlt/dwts_backend:debian_dev_latest`
 
 ## Data Model
 
@@ -93,7 +122,7 @@ To implement the CRUD object, first, create a new file in `backend/src/app/core/
 
 ## Intro and Structure
 
-The frontend is written in TypeScript using [React](https://reactjs.org/), bootstrapped with [Create React App](https://create-react-app.dev/). Itis organized in directories each responsible for different tasks.
+The frontend is written in TypeScript using [React](https://reactjs.org/), bootstrapped with [Create React App](https://create-react-app.dev/). It is organized in directories each responsible for different tasks.
 
 * `frontend/src/api` -> custom [TanStack Query](https://tanstack.com/query/latest) hooks to communicate with the backend via the automatically generated API client in `openapi`.
 * `frontend/src/components` -> reusable UI components
@@ -113,19 +142,20 @@ The frontend is written in TypeScript using [React](https://reactjs.org/), boots
 * Node v18
 
 ### Step-by-step instructions
-1. Clone this repository `git clone https://github.com/uhh-lt/dwts.git`
-2. Install dependencies with npm `cd frontend && npm install -f && npm run prepare`
-3. Configure and start the docker containers. In the `docker` directory, you will find a `.env` file to configure various settings. Note down the values of `API_PORT` and `CONTENT_SERVER_EXPOSED`, which you will need later. Also, please note `DWISE_BACKEND_CONFIG`, which links to `backend/src/configs/default.yaml` per default. There, you can make additional adjustments like specifying whether certain services should run on CPU (cpu) or GPU (cuda). Next, run the script `./setup-folders.sh` to automatically create directories for storing and caching ML models as well as uploaded documents. Finally, run `docker compose up -d` to start all docker containers. Use `docker compose -f docker-compose-dev.yml ps` to check that all containers are running.
-4. Configure and start the frontend. In `frontend/.env.development`, configure `REACT_APP_SERVER` and `REACT_APP_CONTENT` with the values from the previous step (`API_PORT` and `CONTENT_SERVER_EXPOSED`). Finally, run `npm run start` to start the frontend. Check `http://localhost:3000` that everything is working.
+1. Refer to the backend section to set up services running inside docker.
+1. Install dependencies with npm `cd frontend && npm install -f`.
+1. Configure the frontend. In `frontend/.env.development`, configure `REACT_APP_SERVER` and `REACT_APP_CONTENT` with the values from the previous step (`API_EXPOSED` and `CONTENT_SERVER_EXPOSED`). 
+1. Load the frontend configuration into your current shell using `set -o allexport; source .env.development; set +o allexport`.
+1. Run `npm start` to start the frontend. Check `http://localhost:3030` to see if everything is working.
 
-## Docker (Containerization)
+## Build for Production With Docker
 When deploying the frontend, the React code is first bundled and then served via an NGINX web server. 
 In production mode, the NGINX web server also acts as a reverse proxy for communication with the backend.
 `frontend/.env.production/` is configured to make the backend api available at `/api` and the content server available at `/content`.
 The matching configuration of the NGINX web server is located at `/docker/nginx.conf`.
 
 1. Build docker container: `docker build -f Dockerfile -t uhhlt/dwts_frontend:latest .`
-2. (optional) Push docker container: `docker push uhhlt/dwts_frontend:latest`
+1. (optional) Push docker container: `docker push uhhlt/dwts_frontend:latest`
 
 ## Communication with the backend
 
@@ -134,16 +164,16 @@ We consume this API by automatically generating an OpenAPI client with [OpenAPI 
 
 In case the backend is updated and offers new API endpoints, the following steps must be performed to make them available in the frontend:
 1. Download the new OpenAPI specification of the backend. Run `npm run update-api`. You probably have to set the correct backend API_PORT in `frontend/package.json` scripts > update-api for this to work.
-2. Generate the new client. Run `npm run generate-dev`. This command deletes everything in `frontend/src/api/openapi`, generates new code, and formats it with prettier. 
-3. Implement a new Hook in `frontend/src/api`.
+1. Generate the new client. Run `npm run generate-dev`. This command deletes everything in `frontend/src/api/openapi`, generates new code, and formats it with prettier. 
+1. Implement a new Hook in `frontend/src/api`.
 
 # Deployment
 Docker-compose is used to orchestrate the frontend, API, celery workers databases and other services that are used in the D-WISE Tool Suite.
 
 1. Configure ports and credentials in `/docker/.env`
-2. (optional) Note the environment variable `DWISE_BACKEND_CONFIG`, which links to `backend/src/configs/default_localhost_dev.yaml` per default, additional adjustments can be made.
-3. Set-up the folder structure with `sh /docker/setup-folders.sh`. This script creates `models_cache` for storing various ML models, `spacy_models` for storing various spaCy models for different languages, `backend_repo` for storing uploaded documents and `tika` that stores Java executables for Apache TIKA.
-4. Deploy the application with `docker compose up -d`. Check with `docker compose ps` that all containers are running.
+1. (optional) Note the environment variable `DWISE_BACKEND_CONFIG`, which links to `backend/src/configs/default_localhost_dev.yaml` per default, additional adjustments can be made.
+1. Set-up the folder structure with `sh /docker/setup-folders.sh`. This script creates `models_cache` for storing various ML models, `spacy_models` for storing various spaCy models for different languages, `backend_repo` for storing uploaded documents and `tika` that stores Java executables for Apache TIKA.
+1. Deploy the application with `docker compose up -d`. Check with `docker compose ps` that all containers are running.
 
 # Versioning
 We use Semantic Versioning as explained below:
