@@ -4,20 +4,6 @@ Here you can find a collection of guides on how to collaborate to the D-WISE Too
 
 The DWTS is developed as a client-server application and gets deployed via docker-compose. Since backend and frontend development is very different, this guide is further separated.
 
-# Versioning
-We use Semantic Versioning as explained below:
-
-> Given a version number MAJOR.MINOR.PATCH, increment the:
-
-> 1. MAJOR version when you make incompatible API changes
-> 2. MINOR version when you add functionality in a backward compatible manner
-> 3. PATCH version when you make backward compatible bug fixes
-
-> Additional labels for pre-release and build metadata are available as extensions to the MAJOR.MINOR.PATCH format.
-
-
-For reference, see [https://semver.org/](https://semver.org/).
-
 # Backend Guide
 
 ## Intro and Structure
@@ -158,3 +144,16 @@ Docker-compose is used to orchestrate the frontend, API, celery workers database
 2. (optional) Note the environment variable `DWISE_BACKEND_CONFIG`, which links to `backend/src/configs/default_localhost_dev.yaml` per default, additional adjustments can be made.
 3. Set-up the folder structure with `sh /docker/setup-folders.sh`. This script creates `models_cache` for storing various ML models, `spacy_models` for storing various spaCy models for different languages, `backend_repo` for storing uploaded documents and `tika` that stores Java executables for Apache TIKA.
 4. Deploy the application with `docker compose up -d`. Check with `docker compose ps` that all containers are running.
+
+# Versioning
+We use Semantic Versioning as explained below:
+
+> Given a version number MAJOR.MINOR.PATCH, increment the:
+
+> 1. MAJOR version when you make incompatible API changes
+> 2. MINOR version when you add functionality in a backward compatible manner
+> 3. PATCH version when you make backward compatible bug fixes
+
+> Additional labels for pre-release and build metadata are available as extensions to the MAJOR.MINOR.PATCH format.
+
+For reference, see [https://semver.org/](https://semver.org/).
