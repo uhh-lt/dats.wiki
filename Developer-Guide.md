@@ -51,9 +51,8 @@ Then, set up the python backend API:
 
 1. Install dependencies with conda `conda env create -f backend/environment.yml`.
 1. Activate the conda environment you created in the previous step: `conda activate <your_env_name>`
-1. Tell the backend how to reach the various services running in docker. In `backend/.env`, set  `localhost` for the `_HOST` settings of Redis, ElasticSearch etc. Set the `_PORT` settings to match the `_EXPOSED` ports from before in `docker/.env`.
+1. Tell the backend how to reach the various services running in docker. In `backend/.env`, set  `localhost` for the `_HOST` settings of Redis, ElasticSearch etc. Set the `_PORT` settings to match the `_EXPOSED` ports from before in `docker/.env`. Change the `REPO_ROOT` string to point to the `docker/backend_repo` folder inside your repository.
 1. Load the backend configuration into your shell using `set -o allexport; source backend/.env; set +o allexport`.
-1. The backend configuration is located in `backend/src/configs/default_localhost_dev.yaml` by default. Change the `repo.root_directory` string to point to the `docker/backend_repo` folder inside your repository.
 1. In the `backend/src` folder, run `python main.py` to start the FastAPI backend. The following config (launch.json) is recommended to use with VSCODE:
 ```
 {
