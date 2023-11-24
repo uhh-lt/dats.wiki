@@ -105,10 +105,11 @@ To define the ORM, first create a new file in `backend/src/app/core/data/orm`. F
 
 If you need an ObjectHandle (basically a pointer) for that entity (e.g. to enable Memos for that entity), you also have to extend the ObjectHandleORM accordingly.
 
-#### Step 2: Register the ORM
-To register the ORM import the class in the SQLService (`backend/src/app/core/data/db/sql_service.py`). After this step, when you restart the application, `sqlalchemy` automatically creates a table as defined by the ORM.
-
-⚠️ Note that we currently do not support DB migrations, which can lead to problems when extending the DM with an old, i.e., not fresh, database. In a future version, when `alembic` DB migrations are supported, we will update this guide!
+#### Step 2: Register the ORM and create a migration
+To register the ORM, import the class in the `import_all_orms` module (`backend/src/app/core/data/db/import_all_orms.py`). Then tell alembic to look at that file and generate a migration for models that are not present in the database yet:
+```sh
+alembic revision --autogenerate -m "short description"
+```
 
 #### Step 3: Define the DTOs
 To define the DTOs, first, create a new file in `backend/src/app/core/data/dto` with the same filename as the ORM file. In that file, add the DTOs as separate classes that inherit from each other (if possible).
