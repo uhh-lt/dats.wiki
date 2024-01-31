@@ -85,8 +85,10 @@ The startup command (entrypoint) decides if the container is serving the API or 
 The different entrypoints can be found at `backend/src/*_entrypoint.sh`, where every script corresponds to exactly one worker type.
 The backend source code is copied into the container, so are the config files in `backend/src/configs`, which can be altered to configure various settings.
 
+This is what our release github action does:
+
 1. Build docker container: `docker build -f Dockerfile -t uhhlt/dwts_backend:debian_dev_latest .`
-1. (optional) Push docker container: `docker push uhhlt/dwts_backend:debian_dev_latest`
+1. Push docker container: `docker push uhhlt/dwts_backend:debian_dev_latest`
 
 ## Data Model
 
@@ -187,3 +189,12 @@ We use Semantic Versioning as explained below:
 > Additional labels for pre-release and build metadata are available as extensions to the MAJOR.MINOR.PATCH format.
 
 For reference, see [https://semver.org/](https://semver.org/).
+
+## Releasing a New Version
+
+In the root of the repository, run:
+```sh
+bin/release.sh 1.0.3
+```
+
+This will update all necessary files, create a commit and matching tag, and push it. The github action will then take care of building containers and creating a github release.
