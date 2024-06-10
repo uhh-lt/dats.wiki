@@ -1,15 +1,33 @@
 # Intro
 
-Here you can find a guide on how to contribute to the D-WISE Tool Suite (DWTS) as a developer.
+Here you can find a guide on how to contribute to the Discourse Analysis Tool Suite (DATS) as a developer.
 
-The DWTS is developed as a client-server application and gets deployed via docker-compose. Since backend and frontend development is very different, this guide is split in two.
+The DATS is developed as a client-server application and gets deployed via docker-compose. Since backend and frontend development is very different, this guide is split in two.
 
 The setup described here uses docker compose to run auxiliary software like PostgreSQL, Redis etc., while running the backend and/or frontend outside of docker in a more traditional development environment.
 
 # Preparations
 
-1. Clone this repository `git clone https://github.com/uhh-lt/dwts.git`
-1. Install docker
+1. Clone this repository `git clone https://github.com/uhh-lt/dats.git`
+1. Install the requirements
+
+## Requirements
+* Linux machine, optionally with an Nvidia GPU
+* Docker
+* Conda (or Mamba)
+* Node
+
+# Docker Guide
+We start with setting-up the services running inside docker containers:
+
+1. Configure the docker containers. In the `docker` directory, you will find a `.env.example` file to configure various settings. Start by making a copy of it: `cp .env.example .env`. Now modify the .env file accordingly:
+    1. Change `UID` and `GID` to match user and group id of your current user. This will prevent permission problems with volumes mapping files into the container. You can find your users IDs with `id`.
+    1. Change `COMPOSE_PROJECT_NAME` to prevent collisions with other docker compose projects running on the same machine.
+    1. Change all values ending in `_EXPOSED` to configure the various ports your services will be available on, taking care to prevent conflicts with other services running on your machine. We will configure the backend later to access these ports.
+    1. With `COMPOSE_PROFILES` you can change which services will be started. For development, we recommend to remove backend and frontend from this list. We won't need it because we will start the backend and frontend ourselves, outside of docker.
+1. In `backend/src/app/preprocessing/ray_model_worker/config.yaml`, you can configure the AI model worker, like specifying whether certain services should run on CPU (`cpu`) or GPU (`cuda`). 
+1. Run the script `./setup-folders.sh` to automatically create directories for storing and caching ML models as well as uploaded documents. 
+1. Run `docker compose up -d` to start all docker containers. Use `docker compose  ps` to check that all containers are running. On the first start, this will take quite a while, as the container will download some large AI models.
 
 # Backend Guide
 
@@ -25,74 +43,29 @@ The backend is written in Python and is organized in directories each responsibl
 
 ## Development Setup
 
-### Requirements
-* Linux machine, optionally with an Nvidia GPU
-* Docker
-* Conda
-
 ### Step-by-step instructions
-
-First, set up the services running inside docker containers:
-
-1. Configure the docker containers. In the `docker` directory, you will find a `.env` file to configure various settings:
-    1. Change `UID` and `GID` to match user and group id of your current user. This will prevent permission problems with volumes mapping files into the container.
-    1. Change `COMPOSE_PROJECT_NAME` to prevent collisions with other docker compose projects running on the same machine.
-    1. Change all values ending in `_EXPOSED` to configure the various ports your services will be available on, taking care to prevent conflicts with other services running on your machine. We will configure the backend later to access these ports.
-1. In `backend/src/app/preprocessing/ray_model_worker/config.yaml`, you can configure the AI model worker, like specifying whether certain services should run on CPU (`cpu`) or GPU (`cuda`). 
-1. Run the script `docker/setup-folders.sh` to automatically create directories for storing and caching ML models as well as uploaded documents. 
-1. Copy `docker-compose.yml` to a `docker-compose-dev.yml` file and comment out the `dwts-backend-api` container. We won't need it because we will start the backend api ourselves, outside of docker. If you want to run the frontend outside of a container as well (covered later in this document), comment out the `dwts-frontend` container as well.
-1. Run `docker compose -f docker-compose-dev.yml up -d` to start all docker containers. Use `docker compose -f docker-compose-dev.yml ps` to check that all containers are running. On the first start, this will take quite a while, as the container will download some large AI models.
-
-Then, set up the python backend API:
-1. Set up the mamba dependency resolver to speed up dependency installation:
-
-        conda install -n base conda-libmamba-solver
-        conda config --set solver libmamba
-
 1. Install dependencies with conda `conda env create -f backend/environment.yml`.
 1. Activate the conda environment you created in the previous step: `conda activate <your_env_name>`
-1. Tell the backend how to reach the various services running in docker. In `backend/.env`, set  `localhost` for the `_HOST` settings of Redis, ElasticSearch etc. Set the `_PORT` settings to match the `_EXPOSED` ports from before in `docker/.env`. Change the `REPO_ROOT` string to point to the `docker/backend_repo` folder inside your repository.
-1. Load the backend configuration into your shell using `set -o allexport; source backend/.env; set +o allexport`.
-1. In the `backend/src` folder, run `python main.py` to start the FastAPI backend. The following config (launch.json) is recommended to use with VSCODE:
-```
-{
-  "version": "0.2.0",
-  "configurations": [
-    {
-      "name": "Python: main.py",
-      "type": "python",
-      "request": "launch",
-      "program": "${workspaceFolder}/backend/src/main.py",
-      "console": "integratedTerminal",
-      "justMyCode": true,
-      "env": {
-        "PYTHONPATH": "${workspaceFolder}/backend/src",
-        "HUGGINGFACE_HUB_CACHE": "${workspaceFolder}/docker/models_cache",
-        "TRANSFORMERS_CACHE": "${workspaceFolder}/docker/models_cache",
-        "TORCH_HOME": "${workspaceFolder}/docker/models_cache"
-      }
-    },
-  ]
-}
-```
-
+1. Tell the backend how to reach the various services running in docker. In `backend/.env.example`, you can find an example configuration. Make a copy of this config with `cp .env.example .env`. Next, set the `_PORT` settings to match the `_EXPOSED` ports from before in `docker/.env`. Change the `REPO_ROOT` string to point to the `docker/backend_repo` folder inside your repository. Finally, change the API_PORT.
+1. (optional) Load the backend configuration into your shell using `set -o allexport; source backend/.env; set +o allexport`.
+1. In VSCODE, navigate to 'Run and Debug' and launch 'Python: main.py'. 
 
 ## Building for Production With Docker
 This section describes deploying the backend API to production.
 
-One container is built for the backend API and all celery workers as they share the same dependencies.
+One container is built for the backend API as well as the celery-background-jobs-worker as they share the same dependencies.
 The startup command (entrypoint) decides if the container is serving the API or running as a worker.
 The different entrypoints can be found at `backend/src/*_entrypoint.sh`, where every script corresponds to exactly one worker type.
 The backend source code is copied into the container, so are the config files in `backend/src/configs`, which can be altered to configure various settings.
 
 This is what our release github action does:
 
-1. Build docker container: `docker build -f Dockerfile -t uhhlt/dwts_backend:debian_dev_latest .`
-1. Push docker container: `docker push uhhlt/dwts_backend:debian_dev_latest`
+1. Build docker container: `docker build -f Dockerfile -t uhhlt/dwts_backend:{version}.`
+1. Push docker container: `docker push uhhlt/dwts_backend:{version}`
 
 ## Data Model
 
-The Data Model (DM) (located at `backend/src/app/core/data/`) is the core of the DWTS and represents all it's entities. The DM is based on [sqlalchemy](https://www.sqlalchemy.org/) and [pydantic](https://docs.pydantic.dev/). Although sqlalchemy is (mostly) database agnostic, the intended database for the DWTS DM is [PostgreSQL](https://www.postgresql.org/).
+The Data Model (DM) (located at `backend/src/app/core/data/`) is the core of the DATS and represents all it's entities. The DM is based on [sqlalchemy](https://www.sqlalchemy.org/) and [pydantic](https://docs.pydantic.dev/). Although sqlalchemy is (mostly) database agnostic, the intended database for the DATS DM is [PostgreSQL](https://www.postgresql.org/).
 
 The entities (i.e. database tables) are based on `sqlalchemy` and are located in `backend/src/app/core/data/orm` -- ORM stands for Object-Relational Mapping and defines the bridge between python classes and objects and the database. To perform Create-Read-Update-Delete (CRUD) operations we use the interfaces defined in `backend/src/app/core/data/crud`. To transfer entities between the frontend and the backend (and also often internally in the backend) we make use the DTOs (Data Transfer Objects) based on `pydantic`, which are located in `backend/src/app/core/data/dto`.
 
@@ -108,7 +81,7 @@ To define the ORM, first create a new file in `backend/src/app/core/data/orm`. F
 If you need an ObjectHandle (basically a pointer) for that entity (e.g. to enable Memos for that entity), you also have to extend the ObjectHandleORM accordingly.
 
 #### Step 2: Register the ORM and create a migration
-To register the ORM, import the class in the `import_all_orms` module (`backend/src/app/core/data/db/import_all_orms.py`). Then tell alembic to look at that file and generate a migration for models that are not present in the database yet:
+To register the ORM, import the class in the `import_all_orms` module (`backend/src/app/core/data/db/import_all_orms.py`). Then tell alembic to look at that file and generate a migration for models that are not present in the database yet. In VSCODE, navigate to 
 ```sh
 alembic revision --autogenerate -m "short description"
 ```
