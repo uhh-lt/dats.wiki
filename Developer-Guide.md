@@ -119,10 +119,10 @@ The frontend is written in TypeScript using [React](https://reactjs.org/), boots
 
 ### Step-by-step instructions
 1. Refer to the backend section to set up services running inside docker.
-1. Install dependencies with npm `cd frontend && npm install -f`.
-1. Configure the frontend. In `frontend/.env.development`, configure `REACT_APP_SERVER` and `REACT_APP_CONTENT` with the values from the previous step (`API_EXPOSED` and `CONTENT_SERVER_EXPOSED`). 
-1. Load the frontend configuration into your current shell using `set -o allexport; source .env.development; set +o allexport`.
-1. Run `npm start` to start the frontend. Check `http://localhost:3030` to see if everything is working.
+1. Install dependencies with npm `cd frontend && npm install`.
+1. Configure the frontend. Copy `.env.development.example` to `.env.development` and copy `.env.production.example` to `.env.production`. In `frontend/.env.development`, configure `VITE_APP_SERVER` and `VITE_APP_CONTENT` with the values from the previous step (`API_EXPOSED` and `CONTENT_SERVER_EXPOSED`). Change `PORT`.
+1. (optional) Load the frontend configuration into your current shell using `set -o allexport; source .env.development; set +o allexport`.
+1. Run `npm run dev` to start the frontend. Check `http://localhost:{PORT}` to see if everything is working.
 
 ## Build for Production With Docker
 When deploying the frontend, the React code is first bundled and then served via an NGINX web server. 
