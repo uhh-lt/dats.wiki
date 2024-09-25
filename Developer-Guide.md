@@ -8,7 +8,7 @@ The setup described here uses docker compose to run auxiliary software like Post
 
 # Preparations
 
-1. Clone this repository `git clone https://github.com/uhh-lt/dats.git`
+1. Clone this repository `git@github.com:uhh-lt/dats.git`
 1. Install the requirements
 
 ## Requirements
@@ -45,7 +45,7 @@ The backend is written in Python and is organized in directories each responsibl
 ## Development Setup
 
 ### Step-by-step instructions
-1. Install dependencies with conda `conda env create -f backend/environment.yml`.
+1. Install dependencies with conda `micromamba env create -f backend/environment.yml`.
 1. Activate the conda environment you created in the previous step: `conda activate <your_env_name>`
 1. Tell the backend how to reach the various services running in docker. In `backend/.env.example`, you can find an example configuration. Make a copy of this config with `cp .env.example .env`. Next, set the `_PORT` settings to match the `_EXPOSED` ports from before in `docker/.env`. Change the `REPO_ROOT` string to point to the `docker/backend_repo` folder inside your repository. Finally, change the API_PORT.
 1. (optional) Load the backend configuration into your shell using `set -o allexport; source backend/.env; set +o allexport`.
