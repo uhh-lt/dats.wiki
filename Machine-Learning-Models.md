@@ -1,4 +1,4 @@
-The D-WISE Tool Suite makes heavy use of various Machine Learning Models, especially during the import and pre-processing of documents. Here, we list all models that are currently in use.
+The Discourse Analysis Tool Suite makes heavy use of various Machine Learning Models, especially during the import and pre-processing of documents. Here, we list all models that are currently in use.
 
 ### Named Entity Recognition
 * Spacy NER (eng): [en_core_web_trf](https://spacy.io/models/en#en_core_web_trf)
@@ -17,3 +17,6 @@ The D-WISE Tool Suite makes heavy use of various Machine Learning Models, especi
 
 ### Automatic Video & Audio Transcriptions
 * Whisper: [Whisper Timestamped](https://github.com/linto-ai/whisper-timestamped)
+
+### Largue Language Models
+* Gemini
