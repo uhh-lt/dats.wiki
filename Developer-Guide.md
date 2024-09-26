@@ -136,7 +136,8 @@ The frontend is written in TypeScript using [React](https://reactjs.org/), boots
 
 1. Configure the frontend. Copy `.env.development.example` to `.env.development` and copy `.env.production.example` to `.env.production`. In `frontend/.env.development`, configure `VITE_APP_SERVER` and `VITE_APP_CONTENT` with the values from the previous step (`API_EXPOSED` and `CONTENT_SERVER_EXPOSED`). Change `PORT`.
 1. (optional) Load the frontend configuration into your current shell using `set -o allexport; source .env.development; set +o allexport`.
-1. Run `npm run dev` to start the frontend. Check `http://localhost:{PORT}` to see if everything is working.
+1. Run `npm run dev` to start the frontend. Check `https://localhost:{PORT}` to see if everything is working.
+1. Run `npm run tsc-watch` to watch for errors during development. Run this command in a seperate terminal.
 
 ## Build for Production With Docker
 When deploying the frontend, the React code is first bundled and then served via an NGINX web server. 
@@ -144,8 +145,8 @@ In production mode, the NGINX web server also acts as a reverse proxy for commun
 `frontend/.env.production/` is configured to make the backend api available at `/api` and the content server available at `/content`.
 The matching configuration of the NGINX web server is located at `/docker/nginx.conf`.
 
-1. Build docker container: `docker build -f Dockerfile -t uhhlt/dwts_frontend:latest .`
-1. (optional) Push docker container: `docker push uhhlt/dwts_frontend:latest`
+1. Build docker container: `docker build -f Dockerfile -t uhhlt/dats_frontend:latest .`
+1. (optional) Push docker container: `docker push uhhlt/dats_frontend:latest`
 
 ## Communication with the backend
 
