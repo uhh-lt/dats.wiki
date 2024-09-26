@@ -17,6 +17,12 @@ The setup described here uses docker compose to run auxiliary software like Post
 * Conda (or Mamba)
 * Node
 
+## Pre-commit
+We use pre-commit for automatic code linting.
+
+1. Install the pre-commit depencency with `pip install pre-commit`.
+1. Initialize pre-commit with `pre-commit install`
+
 # Docker Guide
 We start with setting-up the services running inside docker containers:
 
