@@ -18,5 +18,5 @@ The Discourse Analysis Tool Suite makes heavy use of various Machine Learning Mo
 ### Automatic Video & Audio Transcriptions
 * Whisper: [Whisper Timestamped](https://github.com/linto-ai/whisper-timestamped)
 
-### Largue Language Models
+### Large Language Models
 * Gemini
