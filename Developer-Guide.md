@@ -94,7 +94,7 @@ The entities (i.e. database tables) are based on `sqlalchemy` and are located in
 
 ### How to extend the Data Model
 
-In this guide, you will learn all steps necessary to extend the DWTS Data Model.
+In this guide, you will learn all steps necessary to extend the DATS Data Model.
 
 **Please always have a look at implementations of other existing entities for examples and coding/naming conventions!**
 
@@ -159,10 +159,10 @@ In case the backend is updated and offers new API endpoints, the following steps
 1. Implement a new Hook in `frontend/src/api`.
 
 # Deployment
-Docker-compose is used to orchestrate the frontend, API, celery workers databases and other services that are used in the D-WISE Tool Suite.
+Docker-compose is used to orchestrate the frontend, API, celery workers databases and other services that are used in the DATS Tool Suite.
 
 1. Configure ports and credentials in `/docker/.env`
-1. (optional) Note the environment variable `DWISE_BACKEND_CONFIG`, which links to `backend/src/configs/default_localhost_dev.yaml` per default, additional adjustments can be made.
+1. (optional) Note the environment variable `DATS_BACKEND_CONFIG`, which links to `backend/src/configs/default_localhost_dev.yaml` per default, additional adjustments can be made.
 1. Set-up the folder structure with `sh /docker/setup-folders.sh`. This script creates `models_cache` for storing various ML models, `spacy_models` for storing various spaCy models for different languages, `backend_repo` for storing uploaded documents and `tika` that stores Java executables for Apache TIKA.
 1. Deploy the application with `docker compose up -d`. Check with `docker compose ps` that all containers are running.
 
