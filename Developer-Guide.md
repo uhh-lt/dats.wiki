@@ -12,10 +12,10 @@ You will need a Linux machine with [Docker](https://www.docker.com/), optimally 
 
 1. Clone this repository `git clone git@github.com:uhh-lt/dats.git`
 1. Install python environment. We use micromamba to manage python versions.
-1.1 See micromamba install instructions [here](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html). We use these commands `curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xvj bin/micromamba`, then `./bin/micromamba shell init -s bash -p ~/micromamba`
-1.1 We recommend to add an alias to your .bashrc: `alias mm=’micromamba’`
-1.1 Install the environment: First navigate to backend with `cd backend` then install the dats environment with `micromamba env create -f environment.yml`
-1.1 activate the environment with `micromamba activate dats`
+  1.1 See micromamba install instructions [here](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html). We use these commands `curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xvj bin/micromamba`, then `./bin/micromamba shell init -s bash -p ~/micromamba`
+  1.1 We recommend to add an alias to your .bashrc: `alias mm=’micromamba’`
+  1.1 Install the environment: First navigate to backend with `cd backend` then install the dats environment with `micromamba env create -f environment.yml`
+  1.1 activate the environment with `micromamba activate dats`
 
 
 1. Clone this repository `git clone git@github.com:uhh-lt/dats.git`
