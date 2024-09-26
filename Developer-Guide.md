@@ -154,8 +154,9 @@ The backend uses FastAPI to serve an accessible API that follows the OpenAPI sta
 We consume this API by automatically generating an OpenAPI client with [OpenAPI Typescript Codegen](https://github.com/ferdikoomen/openapi-typescript-codegen) and build hooks around that with [TanStack Query](https://tanstack.com/query/latest), that can be conveniently used in all components.
 
 In case the backend is updated and offers new API endpoints, the following steps must be performed to make them available in the frontend:
-1. Download the new OpenAPI specification of the backend. Run `npm run update-api`. You probably have to set the correct backend API_PORT in `frontend/package.json` scripts > update-api for this to work.
-1. Generate the new client. Run `npm run generate-dev`. This command deletes everything in `frontend/src/api/openapi`, generates new code, and formats it with prettier. 
+1. `npm run update-api` - download the new OpenAPI specification of the backend.
+1. `npm run generate-api` - generate the new client.  This command deletes everything in `frontend/src/api/openapi`, generates new code, and formats it with prettier. 
+1. `npm run dev` - start the frontend again.
 1. Implement a new Hook in `frontend/src/api`.
 
 # Deployment
