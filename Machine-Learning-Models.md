@@ -13,7 +13,7 @@ The Discourse Analysis Tool Suite makes heavy use of various Machine Learning Mo
 
 ### Multi-modal Similarity Search
 * Text Encoder: [CLIP-based sentence-transformer](https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1)
-* Image Encoder: [CLIP](https://huggingface.co/sentence-transformers/clip-ViT-B-32)#
+* Image Encoder: [CLIP](https://huggingface.co/sentence-transformers/clip-ViT-B-32)
 
 ### Automatic Video & Audio Transcriptions
 * Whisper: [Whisper Timestamped](https://github.com/linto-ai/whisper-timestamped)
