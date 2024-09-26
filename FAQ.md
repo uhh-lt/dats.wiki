@@ -1,31 +1,31 @@
-_Frequently Asked Questions when working with the D-WISE Tool Suite (DWTS)_
+_Frequently Asked Questions when working with the Discourse Analysis Tool Suite (DATS)_
 
 # Basics
 
 ### Who is D-WISE?
 The D-WISE project is a research project at the University of Hamburg. For more information, please visit: www.dwise.uni-hamburg.de.
 
-### What is the DWTS designed for?
-The DWTS is created for qualitative discourse analysis with a hermeneutical focus.
+### What is the DATS designed for?
+The DATS is created for qualitative discourse analysis with a hermeneutical focus.
 
-### Is DWTS free and open source?
+### Is DATS free and open source?
 
-The D-WISE Tool Suite is a project at University Hamburg financed by the BMBF and created as open source prototypical work environment.
+The Discourse Analysis Tool Suite is a project at University Hamburg financed by the BMBF and created as open source prototypical work environment.
 
-### How do I use DWTS?
-We have several pages for guiding user through DWTS. For detailed walk throughs, feel free to check out our 'User Guide':
-* https://github.com/uhh-lt/dwts/wiki/User-Guide;
+### How do I use DATS?
+We have several pages for guiding user through DATS. For detailed walk throughs, feel free to check out our 'User Guide':
+* https://github.com/uhh-lt/dats/wiki/User-Guide;
 and for specific working steps our 'How To':
-* https://github.com/uhh-lt/dwts/wiki/How-To
+* https://github.com/uhh-lt/dats/wiki/How-To
 
 If you want to know more about the machine learning models we use, please check out: 
-* https://github.com/uhh-lt/dwts/wiki/Machine-Learning-Models
+* https://github.com/uhh-lt/dats/wiki/Machine-Learning-Models
 
-### What languages are supported in DWTS?
+### What languages are supported in DATS?
 
-For now, annotations in english, german and italian are supported by DWTS.
+For now, annotations in english, german and italian are supported by DDATSWTS.
 
-### How to cite DWTS?
+### How to cite DATS?
 
 ```
 @inproceedings{schneider-etal-2023-wise,
@@ -48,9 +48,9 @@ For now, annotations in english, german and italian are supported by DWTS.
 }
 ```
 
-### For what media formats is DWTS suitable?
+### For what media formats is DATS suitable?
 
-DWTS is created as a tool to support multimodal data analysis, including text, images, audio, and video. You can analyze the following data formats:
+DATS is created as a tool to support multimodal data analysis, including text, images, audio, and video. You can analyze the following data formats:
 
 - **Text**
    - .txt
@@ -71,36 +71,36 @@ DWTS is created as a tool to support multimodal data analysis, including text, i
    - .m4v
 
 
-### For what kind of discourse analytical programs is DWTS suitable?
+### For what kind of discourse analytical programs is DATS suitable?
 
-DWTS is designed for the Sociology of Knowledge Approach to Discourse, focusing hermeneutical oriented projects
+DATS is designed for the Sociology of Knowledge Approach to Discourse, focusing hermeneutical oriented projects
 
 # Getting Started
 
-### Is it possible to download DWTS or use it offline?
+### Is it possible to download DATS or use it offline?
 
-DWTS is a browser-based software - for now, you cannot download DTWS and use it offline. Try it [here](https://dwts.ltdemos.informatik.uni-hamburg.de/).
+DATS is a browser-based software - for now, you cannot download DATS and use it offline. Try it [here](https://dats.ltdemos.informatik.uni-hamburg.de/).
 
-### What definitions and terminologies does DWTS follow?
+### What definitions and terminologies does DATS follow?
 
-For a glossary of the terminologies and definitions used in DWTS, please see:
-* https://github.com/uhh-lt/dwts/wiki/Glossar-%E2%80%90-en
+For a glossary of the terminologies and definitions used in DATS, please see:
+* https://github.com/uhh-lt/dats/wiki/Glossar-%E2%80%90-en
 
-### Which devices are working with DWTS?
+### Which devices are working with DATS?
 
-DWTS works best with large displays (1920x1080) on computers and laptops. The interface won't be displayed in an ideal way on tablets. Please use the Chrome browser. 
+DATS works best with large displays (1920x1080) on computers and laptops. The interface won't be displayed in an ideal way on tablets. Please use the Chrome browser. 
 
 ### Is there a user limit for collaborative projects?
 
-No, there is no user limit for collaborative research projects in DWTS.
+No, there is no user limit for collaborative research projects in DATS.
 
-### Where can I get in touch with D-WISE and the DWTS-Team?
+### Where can I get in touch with D-WISE and the DATS-Team?
 
 For getting in touch, feel free to contact dwise@uni-hamburg.de.
 
 # Account
 
-### How long will my account and my data be saved on the D-WISE servers? Will my data be deleted after a while?
+### How long will my account and my data be saved on the DATS servers? Will my data be deleted after a while?
 
 At this moment, the project is temporarily funded. We can not give an exact timeframe how long we can provide server capacities. In that case we will inform any user beforehand, to download and protect their research data. 
 
@@ -119,7 +119,7 @@ Yes you can change your E-Mail address, see (LINK).
 # Project
 
 ### Do I have to save my project manually? Will it be automatically saved?
-Currently, your project is safe on the DWISE-Servers. It will be saved automatically. Nonetheless, we recommend to keep a copy of all your raw files on your own device.
+Currently, your project is safe on the DATS Servers. It will be saved automatically. Nonetheless, we recommend to keep a copy of all your raw files on your own device.
 
 ### Is my project saved, when I close my browser?
 Yes, your project is saved automatically as soon as you make any changes.
@@ -131,22 +131,22 @@ You can create an infinite number of projects.
 
 ### How do I add members to my project? 
 
-Please see [How to add users to your project](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-add-users-to-your-project).
+Please see [How to add users to your project](https://github.com/uhh-lt/dats/wiki/How-To#how-to-add-users-to-your-project).
 
 ### What roles and permissions can be assigned?
 
 Currently, it is not (yet) possible to assign roles or permissions to individual user. Every user has the same permissions.
 
-# Data Security in DWTS
+# Data Security in DATS
 
 All data is not strictly password protected nor encrypted. Further, it is uploaded and stored on our D-WISE Servers.
 Since we cannot guarantee full privacy of your data, we currently recommend to only upload anonymised and or non-sensible data.
 
-# Data Import and Export in DWTS
+# Data Import and Export in DATS
 
 ### Can I import my data?
 
-You can upload your own data. Please see this guide: [How to import / upload documents to a project](https://github.com/uhh-lt/dwts/wiki/How-To#how-to-import--upload-documents-to-a-project)
+You can upload your own data. Please see this guide: [How to import / upload documents to a project](https://github.com/uhh-lt/dats/wiki/How-To#how-to-import--upload-documents-to-a-project)
 However, it is currently not (yet) supported to import the previously exported data.
 
 ### Can I export my data?
@@ -159,19 +159,19 @@ Yes, the maximum allowed file size is 100MB.
 
 ### What extensions or utility tools can I use?
 
-For more information on utility tools being useful as extensions for DWTs, please see our Github Page on 'Utility Tools':
-* https://github.com/uhh-lt/dwts/wiki/Utility-tools
+For more information on utility tools being useful as extensions for DATS, please see our Github Page on 'Utility Tools':
+* https://github.com/uhh-lt/dats/wiki/Utility-tools
 
-# Problems, Bugs, and Errors in DWTS
+# Problems, Bugs, and Errors in DATS
 
 ### Where can I get technical support?
 
-For getting in touch or technical support, feel free to contact dwise@uni-hamburg.de or check out the DWTS user guide at github: https://github.com/uhh-lt/dwts/wiki/userguide
+For getting in touch or technical support, feel free to contact dwise@uni-hamburg.de or check out the DATS user guide at github: https://github.com/uhh-lt/dats/wiki/userguide
 
 ### How can I give feedback or report a bug?
 
 Please use the feedback button in the bottom left to submit feedback to us.
 
-### Why is the DWTS slow right now?
+### Why is the DATS slow right now?
 
 You can try to restart your computer, your browser, or clean your browser cache or contact dwise@uni-hamburg.de.
