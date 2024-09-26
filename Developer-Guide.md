@@ -10,41 +10,51 @@ The setup described here uses docker compose to run auxiliary software like Post
 
 You will need a Linux machine with [Docker](https://www.docker.com/), optimally with [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) for GPU support. Other operation systems are not supported!
 
+1. Install VSCode for development. We curated a list of extensions that are required for developing DATS and wrote several launch configurations that help with the development.
+
 1. Clone this repository `git clone git@github.com:uhh-lt/dats.git`
+
+1. Install the recommended VSCode plugins. Once you open the dats folder, a popup asks if the recommended extensions should be installed automatically. Answer with yes.
+
 1. Install python environment. We use micromamba to manage python versions.
    1. See micromamba install instructions [here](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html). We use these commands `curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xvj bin/micromamba`, then `./bin/micromamba shell init -s bash -p ~/micromamba`
    1. We recommend to add an alias to your .bashrc: `alias mm=’micromamba’`
    1. Install the environment: First navigate to backend with `cd backend` then install the dats environment with `micromamba env create -f environment.yml`
-   1. activate the environment with `micromamba activate dats`
+   1. Activate the environment with `micromamba activate dats`
 
+1. Install the Node.js environment. We use node version manager (nvm)
+   1. See nvm install instructions [here](https://github.com/nvm-sh/nvm). We use these commands `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash`
+   1. Install Node 20.17.0: `nvm install 20.17.0`
+   1. Install the environment: First navigate to frontend with `cd frontend` then install the dependencies with `npm install`
 
-1. Clone this repository `git clone git@github.com:uhh-lt/dats.git`
-1. Install the requirements
+1. Install pre-commit. We use pre-commit for automatic code linting for the backend. (Prettier is used for the frontend).
+   1. Install the pre-commit dependency with `pip install pre-commit`.
+   1. Initialize pre-commit with `pre-commit install`
 
-## Requirements
-* Linux machine, optionally with an Nvidia GPU
-* Docker
-* Conda (or Mamba)
-* Node
-
-## Pre-commit
-We use pre-commit for automatic code linting.
-
-1. Install the pre-commit depencency with `pip install pre-commit`.
-1. Initialize pre-commit with `pre-commit install`
+Done! Now you have everything installed to get started with DATS development.
 
 # Docker Guide
-We start with setting-up the services running inside docker containers:
+We start with setting up the services running inside docker containers:
 
 1. Configure the docker containers. In the `docker` directory, you will find a `.env.example` file to configure various settings. Start by making a copy of it: `cp .env.example .env`. Now modify the .env file accordingly:
     1. Change `UID` and `GID` to match user and group id of your current user. This will prevent permission problems with volumes mapping files into the container. You can find your users IDs with `id`.
     1. Change `COMPOSE_PROJECT_NAME` to prevent collisions with other docker compose projects running on the same machine.
     1. Change all values ending in `_EXPOSED` to configure the various ports your services will be available on, taking care to prevent conflicts with other services running on your machine. We will configure the backend later to access these ports.
-    1. With `COMPOSE_PROFILES` you can change which services will be started. For development, we recommend to remove backend and frontend from this list. We won't need it because we will start the backend and frontend ourselves, outside of docker.
+    1. With `COMPOSE_PROFILES` you can change which services will be started. For development, we recommend to remove backend and frontend from this list. We won't need it because we will start the backend and frontend ourselves, outside of docker. Add frontend_dev to the list. 
     1. We recommend to change all RAY_PROCESSING_DEVICE to 'cpu' for development.
     1. Use `pwgen` to create the JWT_SECRET
 1. Run the script `./setup-folders.sh` to automatically create directories for storing and caching ML models as well as uploaded documents. 
 1. Run `docker compose up -d` to start all docker containers. Use `docker compose  ps` to check that all containers are running. On the first start, this will take quite a while, as the container will download some large AI models.
+
+## Resetting docker services
+
+For a full, complete restart of the docker containers, we recommend the following procedure:
+
+1. `docker compose down -v` - Stop all containers and remove the volumes.
+1. `rm -r backend_repo` - Remove all uploaded user data
+1. `./setup-folders` - Create the backend_repo folder again
+1. `docker compose pull` - Download the lastest docker containers of DATS
+1. `docker compose up -d` - Restart all docker containers
 
 # Backend Guide
 
@@ -58,27 +68,23 @@ The backend is written in Python and is organized in directories each responsibl
 * `backend/src/test` -> unit, integration, and e2e tests 
 * `backend/src/configs` -> configuration files to customize the backend behavior _(handle with care!)_
 
-## Development Setup
-
-### Step-by-step instructions
-1. Install dependencies with conda `micromamba env create -f backend/environment.yml`.
-1. Activate the conda environment you created in the previous step: `micromamba activate <your_env_name>`
+## Development setup
 1. Tell the backend how to reach the various services running in docker. In `backend/.env.example`, you can find an example configuration. Make a copy of this config with `cp .env.example .env`. Next, set the `_PORT` settings to match the `_EXPOSED` ports from before in `docker/.env`. Change the `REPO_ROOT` string to point to the `docker/backend_repo` folder inside your repository. Finally, change the API_PORT.
 1. (optional) Load the backend configuration into your shell using `set -o allexport; source backend/.env; set +o allexport`.
-1. In VSCODE, navigate to 'Run and Debug' and launch 'Python: main.py'. 
+1. In VSCODE, navigate to 'Run and Debug' and launch 'backend'. 
 
 ## Building for Production With Docker
 This section describes deploying the backend API to production.
 
-One container is built for the backend API as well as the celery-background-jobs-worker as they share the same dependencies.
+One container is built for the backend-api as well as the celery-background-jobs-worker as they share the same dependencies.
 The startup command (entrypoint) decides if the container is serving the API or running as a worker.
 The different entrypoints can be found at `backend/src/*_entrypoint.sh`, where every script corresponds to exactly one worker type.
 The backend source code is copied into the container, so are the config files in `backend/src/configs`, which can be altered to configure various settings.
 
 This is what our release github action does:
 
-1. Build docker container: `docker build -f Dockerfile -t uhhlt/dwts_backend:{version}.`
-1. Push docker container: `docker push uhhlt/dwts_backend:{version}`
+1. Build docker container: `docker build -f Dockerfile -t uhhlt/dats_backend:{version}.`
+1. Push docker container: `docker push uhhlt/dats_backend:{version}`
 
 ## Data Model
 
@@ -128,14 +134,6 @@ The frontend is written in TypeScript using [React](https://reactjs.org/), boots
 
 ## Development Setup
 
-### Requirements
-* Linux machine with Nvidia GPU
-* Docker
-* Node v18
-
-### Step-by-step instructions
-1. Refer to the backend section to set up services running inside docker.
-1. Install dependencies with npm `cd frontend && npm install`.
 1. Configure the frontend. Copy `.env.development.example` to `.env.development` and copy `.env.production.example` to `.env.production`. In `frontend/.env.development`, configure `VITE_APP_SERVER` and `VITE_APP_CONTENT` with the values from the previous step (`API_EXPOSED` and `CONTENT_SERVER_EXPOSED`). Change `PORT`.
 1. (optional) Load the frontend configuration into your current shell using `set -o allexport; source .env.development; set +o allexport`.
 1. Run `npm run dev` to start the frontend. Check `http://localhost:{PORT}` to see if everything is working.
