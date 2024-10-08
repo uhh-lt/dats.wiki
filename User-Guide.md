@@ -1,8 +1,8 @@
-_This guide introduces you to the D-WISE Tool Suite and how to use its functionality._
+_This guide introduces you to the Discourse Analysis Tool Suite and how to use its functionality._
 
 
-# DWISE TOOL SUITE USER GUIDE
-for Guiding the Workflow in DWISE Tool Suite
+# User Guide for the Discourse Analysis Tool Suite
+Guiding the Workflow in DATS
 
 ## Project Overview
 This is the overview of all the projects you are part of. In this view, you can open a project to start working, create new projects or edit settings of your projects.
@@ -69,13 +69,13 @@ For detailed instructions, please also see:
 ### Ethics, Data Security & Data Storage
 
 
-## How To Digital Discourse Analysis? Being Alice in DWISE Tool Suite
+## How To Digital Discourse Analysis? Being Alice in DATS
 
 ### Digital Discourse Analysis Workflow & Step-by-Step
 
 #### Getting Started
 
-DWISE-Tool Suite is a web application designed for qualitative research of digital discourse analysis. To deal with the multimodality and plurality of digital data, it enables work with different format such as text, audio and video as well as research with large data sets. The platform of the Tool Suite provides a working environment for data collection, analysis and interpretation. By enabling users shifting between digital automated functions and manual digital work, the Tool Suite bridges the gap between digital and manual approaches of discourse analysis. It is a project-centered tool that can also be used collaboratively. Especially since the Tool Suite wants to allow a comprehensible and transparent research process. 
+The Discourse Analysis Tool Suite is a web application designed for qualitative research of digital discourse analysis. To deal with the multimodality and plurality of digital data, it enables work with different format such as text, audio and video as well as research with large data sets. The platform of the Tool Suite provides a working environment for data collection, analysis and interpretation. By enabling users shifting between digital automated functions and manual digital work, the Tool Suite bridges the gap between digital and manual approaches of discourse analysis. It is a project-centered tool that can also be used collaboratively. Especially since the Tool Suite wants to allow a comprehensible and transparent research process. 
 
 
 #### Research Question Definition
