@@ -22,6 +22,7 @@ You will need a Linux machine with [Docker](https://www.docker.com/), optimally 
    1. Install the environment: First navigate to backend with `cd backend` then install the dats environment with `micromamba env create -f environment.yml`
    1. Activate the environment with `micromamba activate dats`
    1. Install additional dependencies from our ray_model_worker service: `pip install -r src/app/preprocessing/ray_model_worker/requirements.txt`
+   1. Finally, install the ray dependency: `pip install ray==2.32.0`
 
 1. Install the Node.js environment. We use node version manager (nvm)
    1. See nvm install instructions [here](https://github.com/nvm-sh/nvm). We use these commands `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash`. Make sure you install nvm in your home direction (`cd ~`). After installing, it is required to restart the terminal, otherwise, the new `nvm` command is not recognized.
