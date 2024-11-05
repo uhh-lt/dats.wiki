@@ -42,8 +42,8 @@ We start with setting up the services running inside docker containers:
     1. Change `UID` and `GID` to match user and group id of your current user. This will prevent permission problems with volumes mapping files into the container. You can find your users IDs with `id`.
     1. Change `COMPOSE_PROJECT_NAME` to prevent collisions with other docker compose projects running on the same machine.
     1. Change all values ending in `_EXPOSED` to configure the various ports your services will be available on, taking care to prevent conflicts with other services running on your machine. We will configure the backend later to access these ports.
-    1. With `COMPOSE_PROFILES` you can change which services will be started. For development, we recommend to remove backend and frontend from this list. We won't need it because we will start the backend and frontend ourselves, outside of docker. Add `frontend_dev` to the list. 
-    1. We recommend to change all RAY_PROCESSING_DEVICE to 'cpu' for development.
+    1. With `COMPOSE_PROFILES` you can change which services will be started. For development, we recommend to remove backend and frontend from this list. We won't need it because we will start the backend and frontend ourselves, outside of docker. Add `development` to the list. 
+    1. We recommend to use `RAY_CONFIG=config_cpu.yaml` for development.
     1. Use `pwgen` to create the JWT_SECRET
 1. Run the script `./setup-folders.sh` to automatically create directories for storing and caching ML models as well as uploaded documents. 
 1. Run `docker compose up -d` to start all docker containers. Use `docker compose  ps` to check that all containers are running. On the first start, this will take quite a while, as the container will download some large AI models.
