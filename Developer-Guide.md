@@ -71,7 +71,7 @@ The backend is written in Python and is organized in directories each responsibl
 * `backend/src/configs` -> configuration files to customize the backend behavior _(handle with care!)_
 
 ## Development setup
-1. Tell the backend how to reach the various services running in docker. In `backend/.env.example`, you can find an example configuration. Make a copy of this config with `cp .env.example .env`. Next, set the `_PORT` settings to match the `_EXPOSED` ports from before in `docker/.env`. Change the `REPO_ROOT` string to point to the `docker/backend_repo` folder inside your repository. Finally, change the API_PORT.
+1. Tell the backend how to reach the various services running in docker. In `backend/.env.example`, you can find an example configuration. Make a copy of this config with `cp .env.example .env`. Next, set the `_PORT` settings to match the `_EXPOSED` ports from before in `docker/.env`. Change the `REPO_ROOT` string to point to the `docker/backend_repo` folder inside your repository. Finally, change the API_PORT. Use `pwgen` to create the JWT_SECRET.
 1. (optional) Load the backend configuration into your shell using `set -o allexport; source backend/.env; set +o allexport`.
 1. In VSCODE, navigate to 'Run and Debug' and launch 'backend'. 
 
