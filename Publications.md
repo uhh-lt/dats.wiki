@@ -1,4 +1,6 @@
 ### 2024
+* Fischer, T. and Biemann, C. (2024): _Exploring Large Language Models for Qualitative Data Analysis_. NLP4DH 2024, Miami, Florida, USA ([pdf](https://aclanthology.org/2024.nlp4dh-1.41/))
+
 * Fischer, T., Schneider, F., Geislinger, R., Helfer, F., Koch, G., and Biemann, C. (2024): _Concept Over Time Analysis: Unveiling Temporal Patterns for Qualitative Data Analysis_. NAACL 2024, Mexico City, Mexico ([pdf](https://aclanthology.org/2024.naacl-demo.15/))
 
 * Fischer, T., Schneider, F., Haque, A., Koch, G., Biemann, C. (2024): _Extending the Discourse Analysis Tool Suite with Whiteboards for Visual Qualitative Analysis_. LREC-Coling 2024, Torino, Italy ([pdf](https://aclanthology.org/2024.lrec-main.615/))
