@@ -3,18 +3,18 @@ Docker-compose is used to orchestrate the frontend, API, celery workers, databas
 
 ## Quickstart
 
-#### 0. Requirements
+**0. Requirements**
 
 - Machine with NVIDIA GPU
 - Docker with NVIDIA Container Toolkit
 
-#### 1. Clone the repository
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/uhh-lt/dats.git
 ```
 
-#### 2. Run setup scripts
+**2. Run setup scripts**
 
 ```bash
 ./bin/setup-envs.sh --project_name dats --port_prefix 101
@@ -24,7 +24,7 @@ git clone https://github.com/uhh-lt/dats.git
 ./bin/setup-folders.sh
 ```
 
-#### 3. Start docker containers
+**3. Start docker containers**
 
 ```bash
 docker compose -f compose.ollama.yml up -d
@@ -34,7 +34,7 @@ docker compose -f compose.ollama.yml up -d
 docker compose -f compose.yml -f compose.production.yml up --wait
 ```
 
-#### 4. Open DATS
+**4. Open DATS**
 
 Open [https://localhost:10100/](https://localhost:1-100/) in your browser
 
@@ -68,13 +68,13 @@ You can find some additional configurations here. However, we do not expect thes
 # Backups
 We provide several scripts to automatically create backups of all databases and uploaded user data. This is the recommended backup process
 
-#### 1. Stop backend and frontend
+**1. Stop backend and frontend**
 Ensure that the backup process cannot be interrupted by users.
 ```
 docker compose -f compose.yml -f compose.production.yml stop dats-frontend dats-backend-api
 ```
 
-#### 2. Create backups
+**2. Create backups**
 ```
 ./bin/backup-postgres.sh
 ./bin/backup-repo.sh
@@ -82,7 +82,7 @@ docker compose -f compose.yml -f compose.production.yml stop dats-frontend dats-
 ./bin/backup-weaviate.sh
 ```
 
-#### 3. Restart containers
+**3. Restart containers**
 ```
 docker compose -f compose.yml -f compose.production.yml up --wait
 ```
@@ -90,14 +90,14 @@ docker compose -f compose.yml -f compose.production.yml up --wait
 # Upgrade version
 DATS is still under development. Consequently, new versions are released frequently. To easily upgrade a DATS instance, we provide a script that takes care of creating backups, stopping containers, pulling the latest version, and starting DATS.
 
-#### Modify /bin/deploy.sh script
+**Modify /bin/deploy.sh script**
 This script assumes that DATS is installed at `~/dats_prod/`.
 Change all occurrences with the correct install location, e.g. like this:
 ```
 sed -i "s/dats_prod/path\/to\/dats/g" docker/.env
 ```
 
-#### Run deploy.sh
+**Run deploy.sh**
 ```
 ./bin/deploy.sh
 ```
