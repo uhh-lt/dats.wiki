@@ -31,6 +31,10 @@ docker compose -f compose.ollama.yml up -d
 ```
 
 ```bash
+docker compose -f compose.ray.yml up -d
+```
+
+```bash
 docker compose -f compose.yml -f compose.production.yml up --wait
 ```
 
@@ -94,7 +98,7 @@ DATS is still under development. Consequently, new versions are released frequen
 This script assumes that DATS is installed at `~/dats_prod/`.
 Change all occurrences with the correct install location, e.g. like this:
 ```
-sed -i "s/dats_prod/path\/to\/dats/g" docker/.env
+sed -i "s/dats_prod/path-to-dats/g" docker/.env
 ```
 
 **Run deploy.sh**
