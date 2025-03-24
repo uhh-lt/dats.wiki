@@ -60,7 +60,7 @@ docker compose -f compose.yml -f compose.production.yml down
 ```
 
 **2. Update the /docker/.env file**
-You have to update the /docker/.env file manually. Compare it with the .env.example file to find all differences. Then, use nano to change the .env file. Most likely, you need to update the DATS_BACKEND_DOCKER_VERSION and DATS_FRONTEND_DOCKER_VERSION variables to the newest version.
+You have to update the /docker/.env file manually. Compare it with the .env.example file to find all differences. Then, use nano to change the .env file. Most likely, you need to update the `DATS_BACKEND_DOCKER_VERSION` and `DATS_FRONTEND_DOCKER_VERSION` variables to the newest version.
 ```bash
 git diff --no-index .env.example .env
 nano .env
@@ -86,7 +86,7 @@ docker compose -f compose.ray.yml down
 ```
 
 **2. Update the /docker/.env file**
-You have to manually set the DATS_RAY_DOCKER_VERSION environment variable to the newest version, for example with nano:
+You have to manually set the `DATS_RAY_DOCKER_VERSION` environment variable to the newest version, for example with nano:
 ```bash
 nano .env
 ```
