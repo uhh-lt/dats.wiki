@@ -172,3 +172,24 @@ docker compose -f compose.yml -f compose.production.yml stop dats-frontend dats-
 ```
 docker compose -f compose.yml -f compose.production.yml up --wait
 ```
+
+# SSO
+DATS supports SSO using OAuth2. We tested it with Authentik as the Identity Provider and Single Sign On.
+We include a `compose.authentik.yml` to start an Authentik instance, but you can use any service that supports OAuth2/OpenID.
+This section explains the setup using Authentik.
+
+**1. Configure Authentik**
+
+* First, a new application has to be created in Authentik.
+* Use `dats` as the name and slug, then choose Oauth2/OpenID Provider as the Provider Type.
+* Note the `Client ID` and `Client secret`. You will need it in the next step.
+* It is important to leave the private key field empty, as Authlib does not currently support token decryption.
+* Do not specify any groups. DATS does not support roles or groups.
+
+Next, we need to find the metadata/OpenID-config-URL. In Authentik, this can be found under Applications/Provider/dats.
+
+**2. Configure DATS**
+
+1. Navigate to the docker directory and open the .env file
+2. Fill the corresponding variables: `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, and `OIDC_SERVER_METADATA_URL`. Also, set `OIDC_ENABLED=True`.
+
