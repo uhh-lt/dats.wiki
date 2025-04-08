@@ -37,6 +37,19 @@ Other operation systems are not supported!
 
 Done! Now you have everything installed to get started with DATS development.
 
+# Updating the developer environment
+DATS is still under development and hence the configuration and developer environment may change frequently. This is a step-by-step guide on how to update the developer environment after a new DATS release:
+
+1. Stop Docker containers: `cd docker` then `docker compose down`
+2. Update the environment variables: `./bin/setup-envs.sh --project_name <user_name>-dats --port_prefix <3 digits>`
+3. (optional) Update backend .env file (`/backend/.env`): change Ollama and Ray Port to user server-wide (global) containers. (On ltdwise the prefix is 101)
+4. Change Docker .env file (`/docker/.env`). For development, we most likely want to start backend and frontend ourselves, so remove backend and frontend from the `COMPOSE_PROFILES` variable.
+5. Start Docker containers: `cd docker` then `docker compose up -d`
+6. Start the backend with the play button in VSCode
+7. Start frontend: `cd frontend` then `npm run dev` (It may be necessary to install additional dependencies with `npm install`)
+8. Forward ports. For example, if your prefix is 123, forward 12300 (frontend) 12320 (backend) 12321 (content)
+9. Visit https://localhost:12300
+
 # Docker Guide
 We start with setting up the services running inside docker containers:
 
