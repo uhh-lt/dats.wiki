@@ -42,6 +42,7 @@ DATS is still under development and hence the configuration and developer enviro
 
 1. Stop Docker containers: `cd docker` then `docker compose down`
 2. Update the environment variables: `./bin/setup-envs.sh --project_name <user_name>-dats --port_prefix <3 digits>`
+2. Update the required folders: `./bin/setup-folders.sh`. Check the script to see which folders are created and delete unnecessary ones.
 3. (optional) Update backend .env file (`/backend/.env`): change Ollama and Ray Port to user server-wide (global) containers. (On ltdwise the prefix is 101)
 4. Change Docker .env file (`/docker/.env`). For development, we most likely want to start backend and frontend ourselves, so remove backend and frontend from the `COMPOSE_PROFILES` variable.
 5. Start Docker containers: `cd docker` then `docker compose up -d`
