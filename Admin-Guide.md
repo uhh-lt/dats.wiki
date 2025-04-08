@@ -193,3 +193,26 @@ Next, we need to find the metadata/OpenID-config-URL. In Authentik, this can be 
 1. Navigate to the docker directory and open the .env file
 2. Fill the corresponding variables: `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, and `OIDC_SERVER_METADATA_URL`. Also, set `OIDC_ENABLED=True`.
 
+# Monitoring
+DATS is a complex application that consists of various Docker containers that are managed with Docker Compose.
+A monitoring system that watches the Docker containers' state and health is important for running applications reliably in Docker and not relying on users to report outages.
+We use Uptime Kuma, a simple, self-hosted, UI-focused monitoring software. It is open-source and can be run as another Docker container. Kuma uses MariaDB to store its data.
+
+**1. Configure Uptime Kuma**
+
+Kuma is configured as every other docker container in DATS using the `/docker/.env` file.
+Modify the corresponding variables: `KUMA_*`, `MARIA_*` and `DOCKER_GROUP_ID`.
+
+**2. Start Uptime Kuma**
+```bash
+docker compose -f compose.kuma.yml up --wait
+```
+
+**3. Configuration**
+
+Now, it is necessary to set up the monitoring manually.
+
+* View `http://localhost:<KUMA_EXPOSED>`
+* Setup Monitoring
+
+More info can be found in Kuma's Documentation.
