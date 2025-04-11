@@ -15,14 +15,12 @@ Other operation systems are not supported!
 
 1. Install the recommended VSCode plugins. Once you open the dats folder, a popup asks if the recommended extensions should be installed automatically. Answer with yes.
 
-1. Install python environment. We use Micromamba to manage Python versions.
-   1. See micromamba install instructions [here](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html). We use these commands `curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xvj bin/micromamba`, then `./bin/micromamba shell init -s bash -r ~/micromamba`. Make sure you install mircomamba in your home direction (`cd ~`). After installing, it is required to restart the terminal, otherwise, the new `micromamba` command is not recognized.
-   1. We recommend to add an alias to your .bashrc: `alias mm='micromamba'`. Use this to edit the file `nano ~/.bashrc`.
-   1. Install the environment: First navigate to the backend with `cd backend`, then install the dats environment with `micromamba env create -f environment.yml`
-   1. Activate the environment with `micromamba activate dats`
-   1. Install additional dependencies from our ray_model_worker service: `pip install -r src/app/preprocessing/ray_model_worker/requirements.txt`
-   1. Finally, install the ray dependency: `pip install ray==2.32.0`
-   1. Set the newly created dats python environment as the Python Interpreter in VS Code. Use the shortcut CTRL/CMD + SHIFT + P and type Select Interpreter. From the dropdown, select the micromamba dats environment.
+1. Install Python environment. We use uv to manage Python dependencies.
+   1. See uv install instructions [here](https://docs.astral.sh/uv/getting-started/installation/). We use these commands `curl -LsSf https://astral.sh/uv/install.sh | sh`. Ensure you install uv in your home directory (`cd ~`). Test if uv is working with `uv`.
+   1. Install Python: `uv python install 3.11`
+   1. Install the environment: First, navigate to the backend with `cd backend`, then install the dats environment with `uv sync`
+   1. Activate the environment with `source .venv/bin/activate`
+   1. Set the newly created Python environment as the Python Interpreter in VS Code. Use the shortcut CTRL/CMD + SHIFT + P and type Select Interpreter. From the dropdown, select the uv .venv environment.
 
 1. Install the Node.js environment. We use node version manager (nvm)
    1. See the nvm install instructions [here](https://github.com/nvm-sh/nvm). We use these commands `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash`. Make sure you install nvm in your home direction (`cd ~`). After installation, restarting the terminal is required; otherwise, the new `nvm` command is not recognized.
