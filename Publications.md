@@ -1,3 +1,6 @@
+### 2025
+* Fischer, T., Biemann, C. (2025): _Semi-automatic Sequential Sentence Classification in the Discourse Analysis Tool Suite_. NAACL 2025, Albuquerque, NM, USA ([pdf](https://aclanthology.org/2025.naacl-demo.16/))
+
 ### 2024
 * Fischer, T. and Biemann, C. (2024): _Exploring Large Language Models for Qualitative Data Analysis_. NLP4DH 2024, Miami, Florida, USA ([pdf](https://aclanthology.org/2024.nlp4dh-1.41/))
 
