@@ -27,7 +27,7 @@ git clone https://github.com/uhh-lt/dats.git
 **3. Start docker containers**
 
 ```bash
-docker compose -f compose.ollama.yml up -d
+docker compose -f compose.vllm.yml up -d
 ```
 
 ```bash
@@ -74,7 +74,7 @@ docker compose -f compose.yml -f compose.production.yml pull
 ```bash
 docker compose -f compose.yml -f compose.production.yml up --wait
 ```
-Now, DATS is updated to the new version. Note that you also may need to update the ray and ollama containers!
+Now, DATS is updated to the new version. Note that you also may need to update the ray and vllm containers!
 
 ### Update Ray
 
@@ -102,35 +102,34 @@ docker compose -f compose.ray.yml up --wait
 ```
 Now, Ray is updated to the new version. Note that ray only needs to run once per machine!
 
-### Update Ollama
+### Update vLLM
 
-Ollama only needs to run once per machine. It should always be up-to-date! However, ollama is not developed by the DATS team and its version number does not match our DATS version. Sometimes, even if we deploy a new DATS version, the Ollama version remains unchanged.
+vLLM only needs to run once per machine. It should always be up-to-date! However, vLLM is not developed by the DATS team and its version number does not match our DATS version. Sometimes, even if we deploy a new DATS version, the vLLM version remains unchanged.
 
-**1. Stop the Ollama container**
+**1. Stop the vLLM container**
 ```bash
-docker compose -f compose.ollama.yml down
+docker compose -f compose.vllm.yml down
 ```
 
 **2. Pull the new docker container**
 ```bash
-docker compose -f compose.ollama.yml pull
+docker compose -f compose.vllm.yml pull
 ```
 
-**3. Start Ollama**
+**3. Start vLLM**
 ```bash
-docker compose -f compose.ollama.yml up --wait
+docker compose -f compose.vllm.yml up --wait
 ```
-Now, Ollama is updated to the new version. Note that ollama only needs to run once per machine!
+Now, vLLM is updated to the new version. Note that vLLM only needs to run once per machine!
 
 
 
 ## Folder structure
-The scipt `./bin/setup-folders.sh` creates multiple foldes:
+The script `./bin/setup-folders.sh` creates multiple folders:
 - /backend_repo - User data
-- /models_cache - Cached ML models
-- /ollama_cache - Cached LLMs
-- /spacy_models - Cached spacy models
-- /numba_cache
+- various cache directories (api, rq, ray, vllm)
+- various backup directories (weaviate, elasticsearch, postgres, repo)
+- data directories (elasticsearch, pg, redis, weaviate)
 
 ## Configuration
 
@@ -147,9 +146,9 @@ It is **Strongly recommended** to change the following configs in `.env`:
 You can find some additional configurations here. However, we do not expect these to be changed:
 - `/docker/compose.yml`
 - `/docker/compose.production.yml`
-- `/docker/elasticsearch.yml` - Special Elasticsearch configuration
-- `/docker/nginx.conf` - Special Frontend / NGINX configuration
-- `/backend/src/app/preprocessing/ray_model_worker/config_gpu.yaml` - Configure ML models
+- `/docker/configs/es/elasticsearch.yml` - Special Elasticsearch configuration
+- `/docker/configs/frontend/nginx.conf` - Special Frontend / NGINX configuration
+- `/backend/src/ray_model_worker/config_gpu.yaml` - Configure ML models
 
 ## Backups
 We provide several scripts to automatically create backups of all databases and uploaded user data. This is the recommended backup process
