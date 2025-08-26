@@ -135,7 +135,7 @@ The script `./bin/setup-folders.sh` creates multiple folders:
 
 There are two main files to configure DATS in production mode:
 - `/docker/.env`
-- `/backend/src/configs/production.yaml`
+- `/backend/configs/production.yaml`
 
 The `.env` file overrides frequently changing variables of the `production.yaml` config.
 
