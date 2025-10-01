@@ -28,7 +28,7 @@ Other operation systems are not supported!
    1. Install the environment: First navigate to the frontend with `cd frontend`, then install the dependencies with `npm install`
 
 1. Install pre-commit. We use pre-commit for automatic code linting for the backend. (Prettier is used for the frontend).
-   1. Install the pre-commit dependency with `pip install pre-commit`.
+   1. Install the pre-commit dependency with `uv pip install pre-commit`.
    1. Initialize pre-commit with `pre-commit install`
 
 1. Set up the environment files. We use `env.example` files in the backend, frontend, and docker directories to configure various settings, including, for example, port mappings, user IDs, or the project name. To ease the process, we provide a simple script: `./bin/setup-envs.sh --project_name <user_name>-dats --port_prefix <3 digits>`. Please adjust the port_prefix accordingly and take care to prevent conflicts with other services running on your machine. 
