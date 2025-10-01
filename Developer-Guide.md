@@ -16,7 +16,7 @@ Other operation systems are not supported!
 1. Install the recommended VSCode plugins. Once you open the dats folder, a popup asks if the recommended extensions should be installed automatically. Answer with yes.
 
 1. Install Python environment. We use uv to manage Python dependencies.
-   1. See uv install instructions [here](https://docs.astral.sh/uv/getting-started/installation/). We use these commands `curl -LsSf https://astral.sh/uv/install.sh | sh`. Ensure you install uv in your home directory (`cd ~`). Test if uv is working with `uv`.
+   1. See uv install instructions [here](https://docs.astral.sh/uv/getting-started/installation/). We use these commands `curl -LsSf https://astral.sh/uv/install.sh | sh`. Ensure you install uv in your home directory (`cd ~`). Test if uv is working with `uv`. After installation, restarting the terminal is required; otherwise, the new `uv` command is not recognized.
    1. Install Python: `uv python install 3.11`
    1. Install the environment: First, navigate to the backend with `cd backend`, then install the dats environment with `uv sync`
    1. Activate the environment with `source .venv/bin/activate`
