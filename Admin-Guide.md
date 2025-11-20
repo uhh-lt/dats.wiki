@@ -35,6 +35,10 @@ docker compose -f compose.ray.yml up -d
 ```
 
 ```bash
+docker compose -f compose.docling.yml up -d
+```
+
+```bash
 docker compose -f compose.yml -f compose.production.yml up --wait
 ```
 
@@ -104,7 +108,7 @@ Now, Ray is updated to the new version. Note that ray only needs to run once per
 
 ### Update vLLM
 
-vLLM only needs to run once per machine. It should always be up-to-date! However, vLLM is not developed by the DATS team and its version number does not match our DATS version. Sometimes, even if we deploy a new DATS version, the vLLM version remains unchanged.
+vLLM only needs to run once per machine. It should always be up-to-date! However, vLLM is not developed by the DATS team, and its version number does not match our DATS version. Sometimes, even after deploying a new DATS version, the vLLM version remains unchanged.
 
 **1. Stop the vLLM container**
 ```bash
@@ -122,6 +126,25 @@ docker compose -f compose.vllm.yml up --wait
 ```
 Now, vLLM is updated to the new version. Note that vLLM only needs to run once per machine!
 
+### Update Docling
+
+Docling only needs to run once per machine. It should always be up-to-date! However, Docling is not developed by the DATS team, and its version number does not match our DATS version. Sometimes, even after deploying a new DATS version, the Docling version remains unchanged.
+
+**1. Stop the Docling container**
+```bash
+docker compose -f compose.docling.yml down
+```
+
+**2. Pull the new Docling container**
+```bash
+docker compose -f compose.docling.yml pull
+```
+
+**3. Start Docling**
+```bash
+docker compose -f compose.docling.yml up --wait
+```
+Now, Docling is updated to the new version. Note that Docling only needs to run once per machine!
 
 
 ## Folder structure
