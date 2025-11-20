@@ -1,19 +1,19 @@
 # Intro
 
-The Discourse Analysis Tool Suite (DATS) is developed as a client-server application and gets deployed via docker-compose. Since backend and frontend development are very different, this guide is split in two.
+The Discourse Analysis Tool Suite (DATS) is developed as a client-server application and gets deployed via docker-compose. Since backend and frontend development are very different, this guide is split into two.
 
 The setup described here uses docker-compose to run auxiliary software like PostgreSQL, Redis, etc., while running the backend and/or frontend outside of docker in a development environment.
 
 # Setting up the developer environment
 
 You will need a Linux machine with [Docker](https://www.docker.com/), optimally with [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) for GPU support.
-Other operation systems are not supported!
+Other operating systems are not supported!
 
-1. Install VSCode for development. We curated a list of extensions that are required for developing DATS and wrote several launch configurations that help with the development.
+1. Install VSCode for development. We curated a list of required extensions for developing DATS and wrote several launch configurations to support development.
 
 1. Clone this repository `git clone git@github.com:uhh-lt/dats.git`
 
-1. Install the recommended VSCode plugins. Once you open the dats folder, a popup asks if the recommended extensions should be installed automatically. Answer with yes.
+1. Install the recommended VSCode plugins. Once you open the dats folder, a pop-up asks if the recommended extensions should be installed automatically. Answer with yes.
 
 1. Install Python environment. We use uv to manage Python dependencies.
    1. See uv install instructions [here](https://docs.astral.sh/uv/getting-started/installation/). We use these commands `curl -LsSf https://astral.sh/uv/install.sh | sh`. Ensure you install uv in your home directory (`cd ~`). Test if uv is working with `uv`. After installation, restarting the terminal is required; otherwise, the new `uv` command is not recognized.
@@ -23,9 +23,9 @@ Other operation systems are not supported!
    1. Set the newly created Python environment as the Python Interpreter in VS Code. Use the shortcut CTRL/CMD + SHIFT + P and type Select Interpreter. From the dropdown, select the uv .venv environment.
 
 1. Install the Node.js environment. We use node version manager (nvm)
-   1. See the nvm install instructions [here](https://github.com/nvm-sh/nvm). We use these commands `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash`. Make sure you install nvm in your home direction (`cd ~`). After installation, restarting the terminal is required; otherwise, the new `nvm` command is not recognized.
+   1. See the nvm install instructions [here](https://github.com/nvm-sh/nvm). We use these commands `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash`. Make sure you install nvm in your home directory (`cd ~`). After installation, restarting the terminal is required; otherwise, the new `nvm` command is not recognized.
    1. Install Node 20.17.0: `nvm install 20.17.0`
-   1. Install the environment: First navigate to the frontend with `cd frontend`, then install the dependencies with `npm install`
+   1. Install the environment: First, navigate to the frontend with `cd frontend`, then install the dependencies with `npm install`
 
 1. Install pre-commit. We use pre-commit for automatic code linting for the backend. (Prettier is used for the frontend).
    1. Install the pre-commit dependency with `uv pip install pre-commit`.
@@ -36,12 +36,12 @@ Other operation systems are not supported!
 Done! Now you have everything installed to get started with DATS development.
 
 # Updating the developer environment
-DATS is still under development and hence the configuration and developer environment may change frequently. This is a step-by-step guide on how to update the developer environment after a new DATS release:
+DATS is still under development, and hence the configuration and developer environment may change frequently. This is a step-by-step guide on how to update the developer environment after a new DATS release:
 
 1. Stop Docker containers: `cd docker` then `docker compose down`
 2. Update the environment variables: `./bin/setup-envs.sh --project_name <user_name>-dats --port_prefix <3 digits>`
 2. Update the required folders: `./bin/setup-folders.sh`. Check the script to see which folders are created and delete unnecessary ones.
-3. (optional) Update backend .env file (`/backend/.env`): change vLLM and Ray Port to user server-wide (global) containers. (On ltdwise the prefix is 101)
+3. (optional) Update backend .env file (`/backend/.env`): change vLLM, Ray, and Docling Port to use server-wide (global) containers. (On ltdwise the prefix is 101)
 4. Change Docker .env file (`/docker/.env`). For development, we most likely want to start backend and frontend ourselves, so remove backend and frontend from the `COMPOSE_PROFILES` variable.
 5. Start Docker containers: `cd docker` then `docker compose up -d`
 6. Start the backend with the play button in VSCode
@@ -53,8 +53,7 @@ DATS is still under development and hence the configuration and developer enviro
 We start with setting up the services running inside docker containers:
 
 1. Configure the docker containers. The `.env` file was created automatically with the previously executed `setup-envs.sh` script. You can check that file and make adjustments.
-    1. Adjust `COMPOSE_PROFILES` to change which services will be started. For development, we recommend removing the backend and frontend from this list. We won't need it because we will start the backend and frontend ourselves outside of docker. Add `development` to the list. 
-    1. We recommend to use `RAY_CONFIG=config_cpu.yaml` for development.
+    1. Adjust `COMPOSE_PROFILES` to change which services will be started. For development, we recommend removing the backend and frontend from this list. We won't need it because we will start the backend and frontend ourselves outside of docker.
 1. Run the script `./setup-folders.sh` to automatically create directories for storing and caching ML models as well as uploaded documents. 
 1. Run `docker compose up -d` to start all docker containers. Use `docker compose ps` to check that all containers are running. On the first start, this will take quite a while, as the container will download some large AI models.
 
