@@ -2,8 +2,8 @@ The Discourse Analysis Tool Suite heavily relies on various Machine Learning Mod
 
 ## Document Preprocessing
 
-### Docling
-* Docling OCR & PDF Processing [https://docling-project.github.io/docling/](https://docling-project.github.io/docling/)
+### OCR & PDF Processing
+* Docling [https://docling-project.github.io/docling/](https://docling-project.github.io/docling/)
 
 Docling runs on GPU, served by [Docling-serve](https://github.com/docling-project/docling-serve)
 
@@ -30,9 +30,7 @@ DETR runs on GPU, served by Ray
 Whisper runs on GPU, served by Ray
 
 ## Large Language Models
-* [Gemma 3 27B](https://huggingface.co/google/gemma-3-27b-it)
-
-LLMs are used for:
+[Gemma 3 27B](https://huggingface.co/google/gemma-3-27b-it) is used for:
 * Image Captioning during document preprocessing
 * LLM Assistant (metadata extraction, document tagging, sentence annotation, span annotation)
 * Automatic memo generation
