@@ -5,18 +5,46 @@ The Discourse Analysis Tool Suite makes heavy use of various Machine Learning Mo
 * Spacy NER (de): [de_core_news_lg](https://spacy.io/models/de#de_core_news_lg)
 * Spacy NER (it): [it_core_news_lg](https://spacy.io/models/it#it_core_news_lg)
 
+Spacy runs on CPU, served by Ray
+
+### Language Detection
+* GlotLID: [https://huggingface.co/cis-lmu/glotlid](https://huggingface.co/cis-lmu/glotlid)
+
+GlotLID runs on CPU, served by Ray
+
 ### Object Detection
 * [DETR model with ResNet-50 backbone by facebook](https://huggingface.co/facebook/detr-resnet-50)
 
-### Image Caption Generation
-* [Vision Transformer + GPT-2 for Image Captioning by nlpconnect](https://huggingface.co/nlpconnect/vit-gpt2-image-captioning)
-
-### Multi-modal Similarity Search
-* Text Encoder: [CLIP-based sentence-transformer](https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1)
-* Image Encoder: [CLIP](https://huggingface.co/sentence-transformers/clip-ViT-B-32)
+DETR runs on GPU, served by Ray
 
 ### Automatic Video & Audio Transcriptions
 * Whisper: [Whisper Timestamped](https://github.com/linto-ai/whisper-timestamped)
 
+Whisper runs on GPU, served by Ray
+
 ### Large Language Models
-* Gemini
+* [Gemma 3 27B](https://huggingface.co/google/gemma-3-27b-it)
+
+LLMs are used for:
+* Image Captioning during document preprocessing
+* LLM Assistant (metadata extraction, document tagging, sentence annotation, span annotation)
+* Automatic memo generation
+* RAG chat in Perspectives extension
+
+Gemma3 runs on GPU, served by vLLM
+
+### Docling
+* Docling OCR & PDF Processing [https://docling-project.github.io/docling/](https://docling-project.github.io/docling/)
+
+Docling runs on GPU, served by [Docling-serve](https://github.com/docling-project/docling-serve)
+
+### Embedding Models
+* Sentence Encoder: [CLIP-based sentence-transformer](https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1)
+* Image Encoder: [CLIP](https://huggingface.co/sentence-transformers/clip-ViT-B-32)
+* Document Encoder: [Snowflake Arctic Embed v2](https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0)
+
+CLIP runs on GPU, served by Ray
+Arctic Embed runs on GPU, served by vLLM
+
+### Instruction-tuned Embedding Models
+* Document Encoder: 
