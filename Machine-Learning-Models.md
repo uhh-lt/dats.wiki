@@ -59,3 +59,7 @@ Arctic Embed runs on GPU, served by vLLM
 
 Instruction-tuned embedding models are run on GPU, served by GPU workers on demand
 
+### Concept over Time Analysis
+* Sentence Embeddings (Text): [paraphrase-multilingual-mpnet-base-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2)
+
+The COTA embedding model runs on GPU, served by GPU workers on demand
