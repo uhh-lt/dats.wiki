@@ -29,7 +29,7 @@ DETR runs on GPU, served by Ray
 
 Whisper runs on GPU, served by Ray
 
-## Large Language Model
+## Large Language Models
 * [Gemma 3 27B](https://huggingface.co/google/gemma-3-27b-it)
 
 LLMs are used for:
@@ -40,13 +40,22 @@ LLMs are used for:
 
 Gemma3 runs on GPU, served by vLLM
 
-### Embedding Models
+## Embedding Models
+
+### Similarity Search
 * Sentence Encoder: [CLIP-based sentence-transformer](https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1)
 * Image Encoder: [CLIP](https://huggingface.co/sentence-transformers/clip-ViT-B-32)
-* Document Encoder: [Snowflake Arctic Embed v2](https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0)
 
 CLIP runs on GPU, served by Ray
+
+### Document Embeddings
+* Document Encoder (Text): [Snowflake Arctic Embed v2](https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0)
+
 Arctic Embed runs on GPU, served by vLLM
 
 ### Instruction-tuned Embedding Models
-* Document Encoder: 
+* Document Encoder (Text): [Multilingual-E5-large-instruct](https://huggingface.co/intfloat/multilingual-e5-large-instruct)
+* Image Encoder: [Qwen2](https://huggingface.co/Alibaba-NLP/gme-Qwen2-VL-2B-Instruct)
+
+Instruction-tuned embedding models are run on GPU, served by GPU workers on demand
+
