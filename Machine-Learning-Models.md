@@ -35,6 +35,7 @@ Whisper runs on GPU, served by Ray
 * LLM Assistant (metadata extraction, document tagging, sentence annotation, span annotation)
 * Automatic memo generation
 * RAG chat in Perspectives extension
+* Perspectives Document Rewriting
 
 Gemma3 runs on GPU, served by vLLM
 
