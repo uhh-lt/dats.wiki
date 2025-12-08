@@ -1,4 +1,16 @@
-The Discourse Analysis Tool Suite makes heavy use of various Machine Learning Models, especially during the import and pre-processing of documents. Here, we list all models that are currently in use.
+The Discourse Analysis Tool Suite heavily relies on various Machine Learning Models, especially during document pre-processing. Here, we list all models that are currently in use.
+
+## Document Preprocessing
+
+### Docling
+* Docling OCR & PDF Processing [https://docling-project.github.io/docling/](https://docling-project.github.io/docling/)
+
+Docling runs on GPU, served by [Docling-serve](https://github.com/docling-project/docling-serve)
+
+### Language Detection
+* GlotLID: [https://huggingface.co/cis-lmu/glotlid](https://huggingface.co/cis-lmu/glotlid)
+
+GlotLID runs on CPU, served by Ray
 
 ### Named Entity Recognition
 * Spacy NER (eng): [en_core_web_trf](https://spacy.io/models/en#en_core_web_trf)
@@ -6,11 +18,6 @@ The Discourse Analysis Tool Suite makes heavy use of various Machine Learning Mo
 * Spacy NER (it): [it_core_news_lg](https://spacy.io/models/it#it_core_news_lg)
 
 Spacy runs on CPU, served by Ray
-
-### Language Detection
-* GlotLID: [https://huggingface.co/cis-lmu/glotlid](https://huggingface.co/cis-lmu/glotlid)
-
-GlotLID runs on CPU, served by Ray
 
 ### Object Detection
 * [DETR model with ResNet-50 backbone by facebook](https://huggingface.co/facebook/detr-resnet-50)
@@ -22,7 +29,7 @@ DETR runs on GPU, served by Ray
 
 Whisper runs on GPU, served by Ray
 
-### Large Language Models
+## Large Language Model
 * [Gemma 3 27B](https://huggingface.co/google/gemma-3-27b-it)
 
 LLMs are used for:
@@ -32,11 +39,6 @@ LLMs are used for:
 * RAG chat in Perspectives extension
 
 Gemma3 runs on GPU, served by vLLM
-
-### Docling
-* Docling OCR & PDF Processing [https://docling-project.github.io/docling/](https://docling-project.github.io/docling/)
-
-Docling runs on GPU, served by [Docling-serve](https://github.com/docling-project/docling-serve)
 
 ### Embedding Models
 * Sentence Encoder: [CLIP-based sentence-transformer](https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1)
