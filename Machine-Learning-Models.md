@@ -89,3 +89,15 @@ Embedding models are fine-tuned on demand to create sentence classification mode
 * paraphrase-multilingual-mpnet-base-v2 (MULTI): [sentence-transformers/paraphrase-multilingual-mpnet-base-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2)
 
 All classification models run on GPU, served & trained by GPU workers on demand
+
+## Analysis Models
+
+Analysis models can be run on demand to enrich documents further.
+
+### Coreference Resolution (DE)
+* [Maverick-coref-de](https://pypi.org/project/maverick-coref-de/): [fynnos/maverick-mes-de10](https://huggingface.co/fynnos/maverick-mes-de10):
+
+### Quotation Detection (DE)
+* [Quotect](https://pypi.org/project/quotect/): [fynnos/quotect-mt5-base](https://huggingface.co/fynnos/quotect-mt5-base): 
+
+All analysis models run on GPU, served by GPU workers on demand.
