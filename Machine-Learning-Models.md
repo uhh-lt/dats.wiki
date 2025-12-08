@@ -57,9 +57,31 @@ Arctic Embed runs on GPU, served by vLLM
 * Document Encoder (Text): [Multilingual-E5-large-instruct](https://huggingface.co/intfloat/multilingual-e5-large-instruct)
 * Image Encoder: [Qwen2](https://huggingface.co/Alibaba-NLP/gme-Qwen2-VL-2B-Instruct)
 
-Instruction-tuned embedding models are run on GPU, served by GPU workers on demand
+Instruction-tuned embedding models are run on GPU, served & trained by GPU workers on demand
 
 ### Concept over Time Analysis
 * Sentence Embeddings (Text): [paraphrase-multilingual-mpnet-base-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2)
 
-The COTA embedding model runs on GPU, served by GPU workers on demand
+The COTA embedding model runs on GPU, served & trained by GPU workers on demand
+
+## Classification Models
+
+Classification models can be selected and fine-tuned by the user for specific tasks.
+Currently, we only support *text* modality.
+We offer a selection of the following models:
+
+### Base Transformer models
+Transformer models are fine-tuned on demand to create document tagging and span classification models.
+* ModernBERT-base (EN): [answerdotai/ModernBERT-base](https://huggingface.co/answerdotai/ModernBERT-base)
+* ModernBERT-large (EN): [answerdotai/ModernBERT-large](https://huggingface.co/answerdotai/ModernBERT-large)
+* ModernGBERT_134M (DE): [LSX-UniWue/ModernGBERT_134M](https://huggingface.co/LSX-UniWue/ModernGBERT_134M)
+* mdeberta-v3-base (MULTI): [microsoft/mdeberta-v3-base](https://huggingface.co/microsoft/mdeberta-v3-base)
+
+### Embedding models
+Embedding models are fine-tuned on demand to create sentence classification models.
+* gte-modernbert-base (EN): [Alibaba-NLP/gte-modernbert-base](https://huggingface.co/Alibaba-NLP/gte-modernbert-base)
+* multilingual-e5-small (MULTI): [intfloat/multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small)
+* multilingual-e5-large (MULTI): [intfloat/multilingual-e5-large](https://huggingface.co/intfloat/multilingual-e5-large)
+* paraphrase-multilingual-mpnet-base-v2 (MULTI): [sentence-transformers/paraphrase-multilingual-mpnet-base-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2)
+
+All classification models run on GPU, served & trained by GPU workers on demand
