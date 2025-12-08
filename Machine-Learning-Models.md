@@ -62,6 +62,7 @@ Instruction-tuned embedding models are run on GPU, served & trained by GPU worke
 * Sentence Embeddings (Text): [paraphrase-multilingual-mpnet-base-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2)
 
 **Context size**: The default context size of the model is used. Since only sentences are processed, input texts should not be truncated.
+
 The COTA embedding model runs on GPU, served & trained by GPU workers on demand
 
 ## Classification Models
