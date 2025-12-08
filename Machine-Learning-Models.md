@@ -55,11 +55,13 @@ Arctic Embed runs on GPU, served by vLLM
 * Document Encoder (Text): [Multilingual-E5-large-instruct](https://huggingface.co/intfloat/multilingual-e5-large-instruct)
 * Image Encoder: [Qwen2](https://huggingface.co/Alibaba-NLP/gme-Qwen2-VL-2B-Instruct)
 
+**Context size**: ??
 Instruction-tuned embedding models are run on GPU, served & trained by GPU workers on demand
 
 ### Concept over Time Analysis
 * Sentence Embeddings (Text): [paraphrase-multilingual-mpnet-base-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2)
 
+**Context size**: The default context size of the model is used. Since only sentences are processed, input texts should not be truncated.
 The COTA embedding model runs on GPU, served & trained by GPU workers on demand
 
 ## Classification Models
@@ -67,6 +69,8 @@ The COTA embedding model runs on GPU, served & trained by GPU workers on demand
 Classification models can be selected and fine-tuned by the user for specific tasks.
 Currently, we only support *text* modality.
 We offer a selection of the following models:
+
+**Context size**: The default context size of the chosen model is used. Input texts that are too large are chunked during training dataset creation.
 
 ### Base Transformer models
 Transformer models are fine-tuned on demand to create document tagging and span classification models.
