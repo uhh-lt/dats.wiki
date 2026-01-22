@@ -1,4 +1,4 @@
-# DATS Data Model
+# Data Model
 
 ## ER Diagram of DATS SQL Database
 
