@@ -98,7 +98,8 @@ The backend source code is copied into the container, and so are the config file
 
 The Data Model (DM) (located at `backend/src/app/core/data/`) is the core of the DATS and represents all it's entities. The DM is based on [sqlalchemy](https://www.sqlalchemy.org/) and [pydantic](https://docs.pydantic.dev/). Although sqlalchemy is (mostly) database agnostic, the intended database for the DATS DM is [PostgreSQL](https://www.postgresql.org/).
 
-The entities (i.e. database tables) are based on `sqlalchemy` and are located in `backend/src/app/core/data/orm` -- ORM stands for Object-Relational Mapping and defines the bridge between python classes and objects and the database. To perform Create-Read-Update-Delete (CRUD) operations we use the interfaces defined in `backend/src/app/core/data/crud`. To transfer entities between the frontend and the backend (and also often internally in the backend) we make use the DTOs (Data Transfer Objects) based on `pydantic`, which are located in `backend/src/app/core/data/dto`.
+The entities (i.e. database tables) are based on `sqlalchemy` and are located in `backend/src/app/core/data/orm` -- ORM stands for Object-Relational Mapping and defines the bridge between python classes and objects and the database. To perform Create-Read-Update-Delete (CRUD) operations we use the interfaces defined in `backend/src/app/core/data/crud`. To transfer entities between the frontend and the backend (and also often internally in the backend) we make use the DTOs (Data Transfer Objects) based on `pydantic`, which are located in `backend/src/app/core/data/dto`. [ER Diagram of DATS SQL Database
+](https://github.com/uhh-lt/dats/wiki/Data-Model)
 
 ### How to extend the Data Model
 
