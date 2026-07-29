@@ -31,7 +31,25 @@ Other operating systems are not supported!
    1. Install the pre-commit dependency with `uv pip install pre-commit`.
    1. Initialize pre-commit with `pre-commit install`
 
+1. Set up the folders. Run `./bin/setup-folders.sh --development` to automatically create folders in the /docker/ directory. These folders are required for various docker services.
+
 1. Set up the environment files. We use `env.example` files in the backend, frontend, and docker directories to configure various settings, including, for example, port mappings, user IDs, or the project name. To ease the process, we provide a simple script: `./bin/setup-envs.sh --project_name <user_name>-dats --port_prefix <3 digits>`. Please adjust the port_prefix accordingly and take care to prevent conflicts with other services running on your machine. 
+
+<details>
+<summary>Setup on ltdwise</summary>
+This is for development on the HCDS ltdwise server. Run the following commands to automatically point the environment variables to our hosted services (vLLM, Ray, Docling):
+
+```sh
+sed -i 's/^LLM_PROVIDER_HOST=.*/LLM_PROVIDER_HOST=ltdwise.informatik.uni-hamburg.de/' backend/.env docker/.env
+sed -i 's/^LLM_PROVIDER_PORT=.*/LLM_PROVIDER_PORT=10133/' backend/.env docker/.env
+sed -i 's/^EMB_PROVIDER_HOST=.*/EMB_PROVIDER_HOST=ltdwise.informatik.uni-hamburg.de/' backend/.env docker/.env
+sed -i 's/^EMB_PROVIDER_PORT=.*/EMB_PROVIDER_PORT=10137/' backend/.env docker/.env
+sed -i 's/^RAY_HOST=.*/RAY_HOST=ltdwise.informatik.uni-hamburg.de/' backend/.env docker/.env
+sed -i 's/^RAY_PORT=.*/RAY_PORT=10130/' backend/.env docker/.env
+sed -i 's/^DOCLING_HOST=.*/DOCLING_HOST=ltdwise.informatik.uni-hamburg.de/' backend/.env docker/.env
+sed -i 's/^DOCLING_PORT=.*/DOCLING_PORT=10139/' backend/.env docker/.env
+```
+</details>
 
 Done! Now you have everything installed to get started with DATS development.
 
@@ -40,38 +58,38 @@ DATS is still under development, and hence the configuration and developer envir
 
 1. Stop Docker containers: `cd docker` then `docker compose down`
 2. Update the environment variables: `./bin/setup-envs.sh --project_name <user_name>-dats --port_prefix <3 digits>`
-2. Update the required folders: `./bin/setup-folders.sh`. Check the script to see which folders are created and delete unnecessary ones.
-3. (optional) Update backend .env file (`/backend/.env`): change vLLM, Ray, and Docling Port to use server-wide (global) containers. (On ltdwise the prefix is 101)
-4. Change Docker .env file (`/docker/.env`). For development, we most likely want to start backend and frontend ourselves, so remove backend and frontend from the `COMPOSE_PROFILES` variable.
+2. Update the required folders: `./bin/setup-folders.sh --development`. Check the script to see which folders are created and delete unnecessary ones.
+3. (optional) Update backend .env file (`/backend/.env`): change vLLM, Ray, and Docling Port to use server-wide (global) containers. (See 'Setup on ltdwise above)
+4. Change Docker .env file (`/docker/.env`). For development, we want to start rq, backend, and frontend ourselves, so remove rq, backend, and frontend from the `COMPOSE_PROFILES` variable.
 5. Start Docker containers: `cd docker` then `docker compose up -d`
 6. Start the backend with the play button in VSCode
-7. Start frontend: `cd frontend` then `npm run dev` (It may be necessary to install additional dependencies with `npm install`)
-8. Forward ports. For example, if your prefix is 123, forward 12300 (frontend) 12320 (backend) 12321 (content)
+7. Start the frontend: `cd frontend` then `npm run dev` (It may be necessary to install additional dependencies with `npm install`)
+8. Forward ports. For example, if your prefix is 123, forward 12300 (frontend), 12320 (backend), and 12321 (content)
 9. Visit https://localhost:12300
 
 # Docker Guide
-We start with setting up the services running inside docker containers:
+We start with setting up the services running inside Docker containers:
 
-1. Configure the docker containers. The `.env` file was created automatically with the previously executed `setup-envs.sh` script. You can check that file and make adjustments.
-    1. Adjust `COMPOSE_PROFILES` to change which services will be started. For development, we recommend removing the backend and frontend from this list. We won't need it because we will start the backend and frontend ourselves outside of docker.
+1. Configure the Docker containers. The `.env` file was created automatically with the previously executed `setup-envs.sh` script. You can check that file and make adjustments.
+    1. Adjust `COMPOSE_PROFILES` to change which services will be started. For development, we recommend removing the backend and frontend from this list. We won't need it because we will start the backend and frontend ourselves outside of Docker.
 1. Run the script `./setup-folders.sh` to automatically create directories for storing and caching ML models as well as uploaded documents. 
-1. Run `docker compose up -d` to start all docker containers. Use `docker compose ps` to check that all containers are running. On the first start, this will take quite a while, as the container will download some large AI models.
+1. Run `docker compose up -d` to start all Docker containers. Use `docker compose ps` to check that all containers are running. On the first start, this will take quite a while, as the container will download some large AI models.
 
 ## Resetting docker services
 
-For a full, complete restart of the docker containers, we recommend the following procedure:
+For a full, complete restart of the Docker containers, we recommend the following procedure:
 
 1. `docker compose down -v` - Stop all containers and remove the volumes.
 1. `rm -r backend_repo` - Remove all uploaded user data
 1. `../bin/setup-folders.sh` - Create the backend_repo folder again
-1. `docker compose pull` - Download the lastest docker containers of DATS
-1. `docker compose up -d` - Restart all docker containers
+1. `docker compose pull` - Download the latest Docker containers of DATS
+1. `docker compose up -d` - Restart all Docker containers
 
 # Backend Guide
 
 ## Intro and Structure
 
-The backend is written in Python and is organized in directories each responsible for different tasks.
+The backend is written in Python and is organized in directories, each responsible for different tasks.
 
 * `backend/src/api` -> REST API endpoints consumed by the frontend (or other clients)
 * `backend/src/app/core` -> core backend logic such as the data model, internal service modules, search and analysis functionality
@@ -81,24 +99,24 @@ The backend is written in Python and is organized in directories each responsibl
 
 ## Development setup
 1. Configure the backend. The `.env` file was created automatically with the previously executed `setup-envs.sh` script. You can check that file and make adjustments.
-1. In VSCODE, navigate to 'Run and Debug' and launch 'backend'. 
+1. In VS Code, navigate to 'Run and Debug' and launch 'backend'. 
 
 ## Building for Production With Docker
 This section describes deploying the backend API to production.
 
-One container is built for the backend-api and the celery-background-jobs-worker as they share the same dependencies.
+One container is built for the backend-api and the celery-background-jobs-worker, as they share the same dependencies.
 The startup command (entrypoint) decides if the container is serving the API or running as a worker.
 The different entrypoints can be found at `backend/src/*_entrypoint.sh`, where every script corresponds to precisely one worker type.
 The backend source code is copied into the container, and so are the config files in `backend/src/configs`, which can be altered to configure various settings.
 
-1. Build docker container: `docker build -f Dockerfile -t uhhlt/dats_backend:{version}.`
-1. Push docker container: `docker push uhhlt/dats_backend:{version}`
+1. Build Docker container: `docker build -f Dockerfile -t uhhlt/dats_backend:{version}`
+1. Push Docker container: `docker push uhhlt/dats_backend:{version}`
 
 ## Data Model
 
-The Data Model (DM) (located at `backend/src/app/core/data/`) is the core of the DATS and represents all it's entities. The DM is based on [sqlalchemy](https://www.sqlalchemy.org/) and [pydantic](https://docs.pydantic.dev/). Although sqlalchemy is (mostly) database agnostic, the intended database for the DATS DM is [PostgreSQL](https://www.postgresql.org/).
+The Data Model (DM) (located at `backend/src/app/core/data/`) is the core of the DATS and represents all its entities. The DM is based on [sqlalchemy](https://www.sqlalchemy.org/) and [pydantic](https://docs.pydantic.dev/). Although SQLAlchemy is (mostly) database agnostic, the intended database for the DATS DM is [PostgreSQL](https://www.postgresql.org/).
 
-The entities (i.e. database tables) are based on `sqlalchemy` and are located in `backend/src/app/core/data/orm` -- ORM stands for Object-Relational Mapping and defines the bridge between python classes and objects and the database. To perform Create-Read-Update-Delete (CRUD) operations we use the interfaces defined in `backend/src/app/core/data/crud`. To transfer entities between the frontend and the backend (and also often internally in the backend) we make use the DTOs (Data Transfer Objects) based on `pydantic`, which are located in `backend/src/app/core/data/dto`. [ER Diagram of DATS SQL Database
+The entities (i.e., database tables) are based on `sqlalchemy` and are located in `backend/src/app/core/data/orm` -- ORM stands for Object-Relational Mapping and defines the bridge between Python classes and objects and the database. To perform Create-Read-Update-Delete (CRUD) operations, we use the interfaces defined in `backend/src/app/core/data/crud`. To transfer entities between the frontend and the backend (and also often internally in the backend), we use' pydantic'-based DTOs (Data Transfer Objects) located in `backend/src/app/core/data/dto`. [ER Diagram of DATS SQL Database
 ](https://github.com/uhh-lt/dats/wiki/Data-Model)
 
 ### How to extend the Data Model
