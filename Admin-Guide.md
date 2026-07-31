@@ -153,14 +153,16 @@ When Postgres is ill-configured, we may encounter the following bug in productio
 Status: failed - (psycopg2.OperationalError) connection to server at "postgres" (172.16.32.2), port 5432 failed: FATAL: sorry, too many clients already (Background on this error at: https://sqlalche.me/e/20/e3q8)
 ```
 
-### The Root Cause
+**The Root Cause**
+
 This error occurs when the application attempts to open more simultaneous database connections than PostgreSQL is configured to accept (defined by POSTGRES_MAX_CONNECTIONS).
 While we use a Singleton pattern for our database connection class (SQLRepo), in Python, singletons are scoped per process.
 Because our FastAPI server and RQ task queues use process managers (like Uvicorn/Gunicorn and the RQ worker pool), they spawn multiple independent Python processes.
 Every worker process initializes its own Singleton and connection pool.
 Therefore, the total number of connections scales linearly with the number of workers we run.
 
-### Concepts and Parameters
+**Concepts and Parameters**
+
 To fix this, we must configure interrelated parameters:
 * `POSTGRES_MAX_CONNECTIONS` (Database Limit): The hard limit on how many simultaneous connections PostgreSQL will accept across all clients. (Currently set to 200).
 * `POSTGRES_POOL_SIZE` (Worker Baseline): The number of persistent database connections a single SQLAlchemy engine (i.e., a single worker process) will keep open and recycle.
@@ -171,7 +173,8 @@ To fix this, we must configure interrelated parameters:
 
 **Key Rule:** The absolute maximum number of connections a single worker can open is pool_size + max_overflow.
 
-### Computing the correct configuration
+**Computing the correct configuration**
+
 To prevent the "too many clients" error, the sum of all possible connections across all workers (API + RQ CPU + RQ GPU) must be less than or equal to POSTGRES_MAX_CONNECTIONS`.
 
 Example based on a typical deployment:
