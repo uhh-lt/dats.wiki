@@ -146,6 +146,43 @@ docker compose -f compose.docling.yml up --wait
 ```
 Now, Docling is updated to the new version. Note that Docling only needs to run once per machine!
 
+## PostgreSQL Configuration
+
+When Postgres is ill-configured, we may encounter the following bug in production:
+```
+Status: failed - (psycopg2.OperationalError) connection to server at "postgres" (172.16.32.2), port 5432 failed: FATAL: sorry, too many clients already (Background on this error at: https://sqlalche.me/e/20/e3q8)
+```
+
+**The Root Cause**
+This error occurs when the application attempts to open more simultaneous database connections than PostgreSQL is configured to accept (defined by POSTGRES_MAX_CONNECTIONS).
+While we use a Singleton pattern for our database connection class (SQLRepo), in Python, singletons are scoped per process.
+Because our FastAPI server and RQ task queues use process managers (like Uvicorn/Gunicorn and the RQ worker pool), they spawn multiple independent Python processes.
+Every worker process initializes its own Singleton and connection pool.
+Therefore, the total number of connections scales linearly with the number of workers we run.
+
+**Concepts and Parameters**
+To fix this, we must configure interrelated parameters:
+* `POSTGRES_MAX_CONNECTIONS` (Database Limit): The hard limit on how many simultaneous connections PostgreSQL will accept across all clients. (Currently set to 200).
+* `POSTGRES_POOL_SIZE` (Worker Baseline): The number of persistent database connections a single SQLAlchemy engine (i.e., a single worker process) will keep open and recycle.
+* `POSTGRES_MAX_OVERFLOW` (Worker Emergency Backup): The number of temporary, extra connections a single worker is allowed to open if its pool is currently exhausted. These are destroyed after use, rather than recycled.
+* `API_WORKERS`: The number of FastAPI (dats-backend-api) workers.
+* `RQ_CPU_WORKERS`: The number of RQ workers that run on CPU.
+* `RQ_GPU_WORKERS`: The number of RQ workers that run on GPU.
+**Key Rule:** The absolute maximum number of connections a single worker can open is pool_size + max_overflow.
+
+**Computing the correct configuration**
+To prevent the "too many clients" error, the sum of all possible connections across all workers (API + RQ CPU + RQ GPU) must be less than or equal to POSTGRES_MAX_CONNECTIONS`.
+
+Example based on a typical deployment:
+* Total Allowed by DB: POSTGRES_MAX_CONNECTIONS=200
+* RQ Workers: 9 (8 CPU + 1 GPU)
+* RQ Connection Limits: POSTGRES_POOL_SIZE=1, POSTGRES_MAX_OVERFLOW=1 (2 per worker)
+* RQ Footprint: 9 workers * 2 = 18 connections
+
+This leaves us with 182 connections for our API workers:
+* 182 remaining connections / 32 API workers  = 5.67
+
+So we can set POSTGRES_POOL_SIZE=3, POSTGRES_MAX_OVERFLOW=2 for our API workers.
 
 ## Folder structure
 The script `./bin/setup-folders.sh` creates multiple folders:
