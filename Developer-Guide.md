@@ -40,8 +40,8 @@ Other operating systems are not supported!
 This is for development on the HCDS ltdwise server. Run the following commands to automatically point the environment variables to our hosted services (vLLM, Ray, Docling):
 
 ```sh
-sed -i 's/^LLM_PROVIDER_HOST=.*/LLM_PROVIDER_HOST=ltdwise.informatik.uni-hamburg.de/' backend/.env docker/.env
-sed -i 's/^LLM_PROVIDER_PORT=.*/LLM_PROVIDER_PORT=10133/' backend/.env docker/.env
+sed -i 's/^LLM_PROVIDER_HOST=.*/LLM_PROVIDER_HOST=hcdsgpu2.informatik.uni-hamburg.de/' backend/.env docker/.env
+sed -i 's/^LLM_PROVIDER_PORT=.*/LLM_PROVIDER_PORT=1111/' backend/.env docker/.env
 sed -i 's/^EMB_PROVIDER_HOST=.*/EMB_PROVIDER_HOST=ltdwise.informatik.uni-hamburg.de/' backend/.env docker/.env
 sed -i 's/^EMB_PROVIDER_PORT=.*/EMB_PROVIDER_PORT=10137/' backend/.env docker/.env
 sed -i 's/^RAY_HOST=.*/RAY_HOST=ltdwise.informatik.uni-hamburg.de/' backend/.env docker/.env
