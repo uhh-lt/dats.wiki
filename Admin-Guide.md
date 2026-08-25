@@ -149,44 +149,64 @@ Now, Docling is updated to the new version. Note that Docling only needs to run 
 ## PostgreSQL Configuration
 
 When Postgres is ill-configured, we may encounter the following bug in production:
+
 ```
 Status: failed - (psycopg2.OperationalError) connection to server at "postgres" (172.16.32.2), port 5432 failed: FATAL: sorry, too many clients already (Background on this error at: https://sqlalche.me/e/20/e3q8)
 ```
 
-**The Root Cause**
+### The Root Cause
 
-This error occurs when the application attempts to open more simultaneous database connections than PostgreSQL is configured to accept (defined by POSTGRES_MAX_CONNECTIONS).
-While we use a Singleton pattern for our database connection class (SQLRepo), in Python, singletons are scoped per process.
-Because our FastAPI server and RQ task queues use process managers (like Uvicorn/Gunicorn and the RQ worker pool), they spawn multiple independent Python processes.
-Every worker process initializes its own Singleton and connection pool.
-Therefore, the total number of connections scales linearly with the number of workers we run.
+This error occurs when the application tries to open more simultaneous database connections than PostgreSQL is configured to accept (`POSTGRES_MAX_CONNECTIONS`).
 
-**Concepts and Parameters**
+Although `SQLRepo` is a Singleton, in Python a singleton is scoped **per process**. Both the FastAPI server (Uvicorn `--workers`) and the RQ task queues spawn multiple independent OS processes, and **each process builds its own `SQLRepo` and its own connection pool**. The total number of connections therefore scales with the number of processes we run.
 
-To fix this, we must configure interrelated parameters:
-* `POSTGRES_MAX_CONNECTIONS` (Database Limit): The hard limit on how many simultaneous connections PostgreSQL will accept across all clients. (Currently set to 200).
-* `POSTGRES_POOL_SIZE` (Worker Baseline): The number of persistent database connections a single SQLAlchemy engine (i.e., a single worker process) will keep open and recycle.
-* `POSTGRES_MAX_OVERFLOW` (Worker Emergency Backup): The number of temporary, extra connections a single worker is allowed to open if its pool is currently exhausted. These are destroyed after use, rather than recycled.
-* `API_WORKERS`: The number of FastAPI (dats-backend-api) workers.
-* `RQ_CPU_WORKERS`: The number of RQ workers that run on CPU.
-* `RQ_GPU_WORKERS`: The number of RQ workers that run on GPU.
+Two process models matter:
 
-**Key Rule:** The absolute maximum number of connections a single worker can open is pool_size + max_overflow.
+- **API workers** (`dats-backend-api`): each Uvicorn worker keeps a pool of `POSTGRES_POOL_SIZE + POSTGRES_MAX_OVERFLOW` connections, configured in `docker/.env.backend`.
+- **RQ workers** (`rq-cpu-worker`, `rq-gpu-worker`): each worker process is capped to `POSTGRES_POOL_SIZE=1 + POSTGRES_MAX_OVERFLOW=1 = 2` connections. This cap is **overridden directly in `docker/compose.yml`** (not in `.env.backend`), so the `.env.backend` pool values do **not** apply to RQ workers.
 
-**Computing the correct configuration**
+!!! note "GPU workers and forking"
+    The GPU worker forks a short-lived "horse" process per job (to guarantee the CUDA context is destroyed and VRAM reclaimed). The parent worker never opens DB connections — each horse connects its own repos on entry and the OS reclaims them on exit. So connections are never shared across `fork()`, and the per-process cap above still holds.
 
-To prevent the "too many clients" error, the sum of all possible connections across all workers (API + RQ CPU + RQ GPU) must be less than or equal to POSTGRES_MAX_CONNECTIONS`.
+### Concepts and Parameters
 
-Example based on a typical deployment:
-* Total Allowed by DB: POSTGRES_MAX_CONNECTIONS=200
-* RQ Workers: 9 (8 CPU + 1 GPU)
-* RQ Connection Limits: POSTGRES_POOL_SIZE=1, POSTGRES_MAX_OVERFLOW=1 (2 per worker)
-* RQ Footprint: 9 workers * 2 = 18 connections
+- `POSTGRES_MAX_CONNECTIONS` (DB limit): hard cap on simultaneous connections Postgres accepts across all clients. Shipped default: `200`.
+- `POSTGRES_POOL_SIZE` (per-process baseline): persistent connections one SQLAlchemy engine keeps open and recycles.
+- `POSTGRES_MAX_OVERFLOW` (per-process overflow): temporary extra connections one process may open when its pool is exhausted; destroyed after use.
+- `API_WORKERS`: number of FastAPI (`dats-backend-api`) worker processes.
+- `RQ_WORKERS_CPU`, `RQ_WORKERS_API`, `RQ_WORKERS_GPU`: number of RQ worker processes per queue.
 
-This leaves us with 182 connections for our API workers:
-* 182 remaining connections / 32 API workers  = 5.67
+!!! important "Key rule"
+    The most connections a single process can open is `pool_size + max_overflow`.
 
-So we can set POSTGRES_POOL_SIZE=3, POSTGRES_MAX_OVERFLOW=2 for our API workers.
+### Computing the correct configuration
+
+The sum of all possible connections must fit within `POSTGRES_MAX_CONNECTIONS`:
+
+```
+NUM_CONNECTIONS_API     = API_WORKERS * (POSTGRES_POOL_SIZE + POSTGRES_MAX_OVERFLOW)
+NUM_CONNECTIONS_WORKERS = (RQ_WORKERS_CPU + RQ_WORKERS_API + RQ_WORKERS_GPU) * 2
+
+NUM_CONNECTIONS_API + NUM_CONNECTIONS_WORKERS <= POSTGRES_MAX_CONNECTIONS
+```
+
+(The `* 2` for workers is the `compose.yml` override of `1 + 1`.)
+
+**Shipped defaults** (`API_WORKERS=10`, `RQ_WORKERS_CPU=8`, `RQ_WORKERS_API=16`, `RQ_WORKERS_GPU=1`, API pool `8 + 4`, `POSTGRES_MAX_CONNECTIONS=200`):
+
+```
+NUM_CONNECTIONS_API     = 10 * (8 + 4)     = 120
+NUM_CONNECTIONS_WORKERS = (8 + 16 + 1) * 2 =  50
+total                   = 120 + 50         = 170 <= 200   (30 headroom)
+```
+
+## Always verify before `docker compose up`
+
+After changing any of these values, run the sanity-check script. It reads the **real** values from `docker/.env`, `docker/.env.backend`, and `docker/compose.yml`, makes **no assumptions** (it fails if any value is unset), and fails if the invariant would be violated:
+
+```bash
+bin/pg_max_pool_sanity_check.sh
+```
 
 ## Folder structure
 The script `./bin/setup-folders.sh` creates multiple folders:
