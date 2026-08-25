@@ -200,7 +200,7 @@ NUM_CONNECTIONS_WORKERS = (8 + 16 + 1) * 2 =  50
 total                   = 120 + 50         = 170 <= 200   (30 headroom)
 ```
 
-## Always verify before `docker compose up`
+### Always verify before `docker compose up`
 
 After changing any of these values, run the sanity-check script. It reads the **real** values from `docker/.env`, `docker/.env.backend`, and `docker/compose.yml`, makes **no assumptions** (it fails if any value is unset), and fails if the invariant would be violated:
 
